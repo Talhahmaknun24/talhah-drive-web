@@ -4,48 +4,53 @@
 <title>Talhah Drive</title>
 <meta name="theme-color" content="#2397FB">
 <style>
-:root{--blue:#2397fb;--blue2:#0b6fc4;--ink:#0a2540;--mut:#5b7186;--bg:#eef4fa;--card:#fff;--line:#dbe7f2;--red:#e53935;--green:#43a047}
+:root{--blue:#2397fb;--blue2:#0b6fc4;--ink:#0a2540;--mut:#5b7186;--bg:#eef4fa;--card:#fff;--line:#dbe7f2;--red:#e53935;--green:#43a047;--soft:#e3f0fc}
+body.dark{--ink:#e8f2fb;--mut:#9db4c8;--bg:#0b1826;--card:#122539;--line:#23405c;--soft:#173350}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-input,select{font:inherit}
+input,select,textarea{font:inherit;color:inherit}
 .ic{width:22px;height:22px;flex:none}
-/* ---------- login ---------- */
 #loginView{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#2397fb,#0b4f8c)}
-.loginCard{background:#fff;border-radius:24px;padding:32px 26px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.loginCard{background:#fff;color:#0a2540;border-radius:24px;padding:32px 26px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 .logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 10px 24px rgba(35,151,251,.45)}
 .loginCard h1{text-align:center;font-size:26px}
-.loginCard .sub{text-align:center;color:var(--mut);margin:6px 0 18px;font-size:14px}
-.loginCard input{width:100%;padding:13px 14px;margin:6px 0;border:1.5px solid var(--line);border-radius:14px;background:#f7fbff}
-.loginCard input:focus{outline:2px solid var(--blue);border-color:transparent}
+.loginCard .sub{text-align:center;color:#5b7186;margin:6px 0 18px;font-size:14px}
+.loginCard input{width:100%;padding:13px 14px;margin:6px 0;border:1.5px solid #dbe7f2;border-radius:14px;background:#f7fbff}
 .bigBtn{width:100%;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-weight:700;padding:14px;border-radius:999px;margin-top:10px;font-size:16px}
 .bigBtn:disabled{opacity:.55}
-.warn{background:#fff7e0;border:1px solid #e6c860;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px}
+.warn{background:#fff7e0;border:1px solid #e6c860;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px;color:#5a4a00}
 #log{white-space:pre-wrap;font-size:13px;color:#345;margin-top:12px}
-/* ---------- app shell ---------- */
 #appView{display:none;min-height:100dvh}
-header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#2397fb,#0b6fc4);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 12px rgba(11,111,196,.35)}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#2397fb,#0b6fc4);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 14px;box-shadow:0 2px 12px rgba(11,111,196,.35)}
 header .logo{width:38px;height:38px;border-radius:11px;font-size:21px;margin:0;background:rgba(255,255,255,.22);box-shadow:none}
 header h1{font-size:18px;white-space:nowrap}
-#channelSel{max-width:170px;padding:7px 9px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px}
-#search{flex:1;min-width:60px;padding:9px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92)}
+#channelSel{max-width:170px;padding:7px 9px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0a2540;font-size:13px}
+#search{flex:1;min-width:50px;padding:9px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0a2540}
 .hBtn{color:#fff;padding:8px;border-radius:50%;display:flex}
 .hBtn:hover{background:rgba(255,255,255,.2)}
 #layout{display:flex;align-items:flex-start}
-nav#side{width:210px;flex:none;padding:16px 10px;position:sticky;top:58px}
-nav#side button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:999px;font-weight:600;color:#33506b;text-align:left}
-nav#side button.on{background:#d6ebfd;color:var(--blue2)}
-nav#side button:hover{background:#e3f0fc}
-main{flex:1;min-width:0;padding:16px 18px 110px}
+nav#side{width:215px;flex:none;padding:16px 10px;position:sticky;top:58px;max-height:calc(100dvh - 58px);overflow:auto}
+nav#side button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:999px;font-weight:600;color:var(--mut);text-align:left}
+nav#side button.on{background:var(--soft);color:var(--blue2)}
+body.dark nav#side button.on{color:#7cc2ff}
+nav#side button:hover{background:var(--soft)}
+main{flex:1;min-width:0;padding:16px 18px 120px}
 #crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}
 #crumbs button{font-weight:700;color:var(--blue2);padding:5px 8px;border-radius:8px}
-#crumbs button:hover{background:#e3f0fc}
+body.dark #crumbs button{color:#7cc2ff}
 #crumbs .sep{color:var(--mut)}
+#toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.toolBtn{background:var(--card);border:1.5px solid var(--line);padding:8px 15px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--blue2)}
+body.dark .toolBtn{color:#7cc2ff}
+.toolBtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#sortSel{padding:8px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px}
 #count{color:var(--mut);font-size:13px;margin-bottom:14px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 #grid.list{grid-template-columns:1fr;gap:0}
 .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px 12px;text-align:center;position:relative;transition:.15s}
-.item:hover{box-shadow:0 8px 22px rgba(10,37,64,.13);transform:translateY(-2px)}
+.item:hover{box-shadow:0 8px 22px rgba(10,37,64,.13)}
+.item.sel{outline:2.5px solid var(--blue)}
 .item .thumb{height:74px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
 .item .thumb svg{width:62px;height:62px}
 .item .thumb img{max-width:100%;max-height:74px;border-radius:10px;object-fit:cover}
@@ -53,53 +58,83 @@ main{flex:1;min-width:0;padding:16px 18px 110px}
 .item .meta{color:var(--mut);font-size:12px;margin-top:3px}
 .item .fav{position:absolute;top:8px;left:10px;color:#f5a623;font-size:16px}
 .item .menuBtn{position:absolute;top:4px;right:4px;padding:7px;border-radius:50%;color:var(--mut);font-size:18px;line-height:1}
-.item .menuBtn:hover{background:#eef4fa}
+.item .check{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--blue);background:var(--card);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:2}
+.item.sel .check{background:var(--blue)}
 #grid.list .item{display:flex;align-items:center;gap:14px;text-align:left;border-radius:0;border-width:0 0 1px;padding:10px 8px}
-#grid.list .item:hover{transform:none;box-shadow:none;background:#f4f9fe}
 #grid.list .thumb{height:44px;width:44px;margin:0}
 #grid.list .thumb svg{width:40px;height:40px}
 #grid.list .name{min-height:0;-webkit-line-clamp:1;flex:1}
-#grid.list .fav{position:static}
+#grid.list .fav,#grid.list .check{position:static}
 .empty{text-align:center;color:var(--mut);padding:60px 20px;font-size:15px}
 .empty .big{font-size:52px;margin-bottom:10px}
 #fab{position:fixed;right:22px;bottom:92px;z-index:40;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(35,151,251,.5);display:flex;gap:8px;align-items:center}
-#moreBtn{display:block;margin:22px auto;background:#fff;border:1.5px solid var(--line);padding:11px 26px;border-radius:999px;font-weight:700;color:var(--blue2)}
-/* bottom nav (mobile) */
-#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-#bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 0;border-radius:12px}
-#bottomNav button.on{color:var(--blue2);background:#e3f0fc}
-/* transfers */
-#transfers{display:none}
-.tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+#moreBtn{display:block;margin:22px auto;background:var(--card);border:1.5px solid var(--line);padding:11px 26px;border-radius:999px;font-weight:700;color:var(--blue2)}
+#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+#bottomNav button{flex:1 0 62px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 2px;border-radius:12px}
+#bottomNav button.on{color:var(--blue2);background:var(--soft)}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
 .tr .tName{font-weight:600;font-size:14px;word-break:break-all}
 .tr .tMeta{color:var(--mut);font-size:12.5px;margin:3px 0 8px}
-.barWrap{background:#e3ecf5;border-radius:999px;height:9px;overflow:hidden}
+.barWrap{background:var(--soft);border-radius:999px;height:9px;overflow:hidden}
 .barFill{background:linear-gradient(90deg,#2397fb,#0b6fc4);height:100%;width:0;transition:width .25s;border-radius:999px}
 .barFill.done{background:var(--green)}
-/* menu / modal */
-#menu{position:fixed;z-index:80;background:#fff;border-radius:16px;box-shadow:0 16px 44px rgba(10,37,64,.28);padding:6px;min-width:210px;display:none}
+#menu{position:fixed;z-index:80;background:var(--card);border-radius:16px;box-shadow:0 16px 44px rgba(10,37,64,.28);padding:6px;min-width:230px;max-height:82dvh;overflow:auto;display:none}
 #menu button{display:flex;gap:11px;align-items:center;width:100%;padding:11px 13px;border-radius:11px;font-size:14.5px;text-align:left}
-#menu button:hover{background:#eef4fa}
+#menu button:hover{background:var(--soft)}
 #menu button.danger{color:var(--red)}
-#overlay{position:fixed;inset:0;background:rgba(4,24,43,.88);z-index:90;display:none;flex-direction:column}
-#ovHead{display:flex;align-items:center;gap:10px;color:#fff;padding:12px 16px}
-#ovName{flex:1;font-weight:600;word-break:break-all;font-size:14.5px}
-#ovBody{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+#overlay{position:fixed;inset:0;background:rgba(4,24,43,.92);z-index:90;display:none;flex-direction:column}
+#ovHead{display:flex;align-items:center;gap:8px;color:#fff;padding:12px 16px;flex-wrap:wrap}
+#ovName{flex:1;font-weight:600;word-break:break-all;font-size:14.5px;min-width:120px}
+#ovBody{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0;overflow:auto}
 #ovBody img,#ovBody video{max-width:100%;max-height:100%;border-radius:10px}
 #ovBody iframe{width:min(920px,100%);height:100%;border:0;border-radius:10px;background:#fff}
 #ovBody audio{width:min(520px,92%)}
+#ovBody pre{background:#fff;color:#123;padding:18px;border-radius:12px;max-width:860px;width:100%;max-height:100%;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:14px}
 #ovMsg{color:#cfe5f7;text-align:center;padding:20px}
-.ovBtn{background:rgba(255,255,255,.16);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0a2540;color:#fff;padding:12px 20px;border-radius:999px;z-index:99;display:none;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-#dropHint{position:fixed;inset:14px;border:3px dashed var(--blue);border-radius:24px;background:rgba(227,240,252,.92);z-index:95;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--blue2);pointer-events:none}
+.ovBtn{background:rgba(255,255,255,.16);color:#fff;padding:9px 15px;border-radius:999px;font-weight:600;font-size:13.5px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0a2540;color:#fff;padding:12px 20px;border-radius:999px;z-index:120;display:none;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#dropHint{position:fixed;inset:14px;border:3px dashed var(--blue);border-radius:24px;background:rgba(227,240,252,.94);z-index:95;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--blue2);pointer-events:none}
+#bulkBar{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;background:#0a2540;color:#fff;border-radius:999px;padding:9px 10px 9px 18px;display:none;gap:6px;align-items:center;box-shadow:0 14px 36px rgba(0,0,0,.4);max-width:96vw;flex-wrap:wrap;justify-content:center}
+#bulkBar button{background:rgba(255,255,255,.16);color:#fff;padding:8px 13px;border-radius:999px;font-weight:600;font-size:13px}
+#bulkBar button.danger{background:var(--red)}
+.modalWrap{position:fixed;inset:0;background:rgba(4,24,43,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card);border-radius:22px;padding:24px;max-width:560px;width:100%;max-height:90dvh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal h2{font-size:19px;margin-bottom:6px;word-break:break-all}
+.modal .sub{color:var(--mut);font-size:13.5px;margin-bottom:14px;line-height:1.55}
+.modal input,.modal textarea,.modal select{width:100%;padding:12px 14px;margin:6px 0;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.modal textarea{min-height:150px;resize:vertical}
+.modal .row{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.modal .row button{flex:1;padding:13px;border-radius:999px;font-weight:700;min-width:110px}
+.btnPri{background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff}
+.btnSec{background:var(--soft);color:var(--blue2)}
+body.dark .btnSec{color:#7cc2ff}
+.btnDanger{background:var(--red);color:#fff}
+.aiOut{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px;font-size:14.5px;line-height:1.65;max-height:46dvh;overflow:auto}
+.linkBox{display:flex;gap:8px}.linkBox input{flex:1}.linkBox button{padding:0 18px;border-radius:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card .sub{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.55}
+.card input,.card select{width:100%;padding:12px 14px;margin:6px 0;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;cursor:pointer}
+.stat:hover{box-shadow:0 8px 22px rgba(10,37,64,.12)}
+.stat .n{font-size:21px;font-weight:800}
+.stat .l{color:var(--mut);font-size:13px;margin-top:2px}
+.dupGroup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px}
+.dupGroup h4{word-break:break-all;font-size:14.5px}
+.dupRow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.dupRow input{width:19px;height:19px;flex:none}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kv b{text-align:right;word-break:break-all}
 @media(max-width:760px){
   nav#side{display:none}
   #bottomNav{display:flex}
   header h1{display:none}
-  #channelSel{max-width:118px}
-  main{padding:14px 12px 130px}
+  #channelSel{max-width:105px}
+  main{padding:14px 12px 140px}
   #grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
   #fab{bottom:96px;right:16px;padding:14px 18px}
+  #bulkBar{bottom:150px}
 }
 </style></head><body>
 
@@ -130,23 +165,32 @@ main{flex:1;min-width:0;padding:16px 18px 110px}
 <div id="layout">
 <nav id="side"></nav>
 <main>
+<div id="homePane" style="display:none"></div>
 <div id="filesPane">
-<div id="crumbs"></div><p id="count"></p>
+<div id="crumbs"></div>
+<div id="toolbar"></div>
+<p id="count"></p>
 <div id="grid"></div>
 <button id="moreBtn" style="display:none">আরো ফাইল দেখাও</button>
 </div>
-<div id="transfers"><h2 style="margin-bottom:14px">Transfers</h2><div id="trList"></div></div>
+<div id="transfers" style="display:none"><h2 style="margin-bottom:14px">Transfers</h2><div id="trList"></div></div>
+<div id="dupPane" style="display:none"></div>
+<div id="settingsPane" style="display:none"></div>
 </main></div>
 <button id="fab">⬆ Upload</button>
 <input type="file" id="uploadFile" multiple style="display:none">
 <nav id="bottomNav"></nav>
 </div>
 
+<div id="bulkBar"></div>
 <div id="menu"></div>
 <div id="overlay"><div id="ovHead"><span id="ovName"></span>
+<button class="ovBtn" id="ovShareLink">🔗 Public link</button>
+<button class="ovBtn" id="ovAi">✨ AI</button>
 <button class="ovBtn" id="ovDownload">Download</button>
 <button class="ovBtn" id="ovClose">✕ বন্ধ</button></div>
 <div id="ovBody"></div></div>
+<div class="modalWrap" id="modalWrap"><div class="modal" id="modalBox"></div></div>
 <div id="toast"></div><div id="dropHint">ছেড়ে দাও — upload হবে</div>
 
 <script>
@@ -179,23 +223,53 @@ if(p.startsWith("01"))return "+88"+p; if(p.startsWith("1"))return "+880"+p; retu
 const log=m=>{$("log").textContent+=m+"\n";};
 let toastT=null;
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";
-clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",3400);}
+clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",4200);}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"web-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+if(localStorage.getItem("td_dark")==="1")document.body.classList.add("dark");
 
-/* icons (inline SVG, app-এর মতো রঙিন) */
+/* ---------- settings (শুধু এই browser-এ) ---------- */
+const S={
+ get geminiKey(){return localStorage.getItem("td_gemini_key")||"";},
+ get geminiModel(){return localStorage.getItem("td_gemini_model")||"gemini-3.5-flash-lite";},
+ get botToken(){return localStorage.getItem("td_bot_token")||"";},
+ get botUsername(){return localStorage.getItem("td_bot_username")||"";},
+ get shareUrl(){return (localStorage.getItem("td_share_url")||"").replace(/\/+$/,"");},
+ get shareSecret(){return localStorage.getItem("td_share_secret")||"";}
+};
+const shareRecords=()=>{try{return JSON.parse(localStorage.getItem("td_share_records")||"{}");}catch(e){return{};}};
+const saveShareRecords=r=>localStorage.setItem("td_share_records",JSON.stringify(r));
+
 const I={
 folder:c=>`<svg viewBox="0 0 24 24"><path fill="${c||'#f7b731'}" d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="rgba(255,255,255,.35)" d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
 file:(c,t)=>`<svg viewBox="0 0 24 24"><path fill="${c}" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="rgba(255,255,255,.45)" d="M14 2l5 5h-5z"/><text x="12" y="18.5" font-size="5.2" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">${t}</text></svg>`,
 home:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>',
+files:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+gallery:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 9l4.5-5 3 3.5L16 12l3 3v3H5z"/></svg>',
 star:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
 clock:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5.2 3.1 1-1.7-4.2-2.5z"/></svg>',
+eyeOff:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4.3L4.3 3 21 19.7 19.7 21l-2.8-2.8A10.6 10.6 0 0 1 12 20c-6 0-10-5-10.8-8C2 9.6 4 6.4 7 4.9zM12 7a5 5 0 0 0-4.7 3.4l2 2A3 3 0 0 1 12 9c.3 0 .6 0 .9.1L15 11.2c.1-.4.1-.8.1-1.2A3 3 0 0 0 12 7zm-1.5 9.8L8.6 14.9A5 5 0 0 0 17 10c0-.4 0-.9-.1-1.3l2.3 2.3c2 1.5 3.3 3.7 3.6 5-1 1.6-3.4 4-6.9 4-1.9 0-3.7-.8-5.4-2.2z"/></svg>',
+archive:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v5H3zm1 7h16v11H4zm5 3v2h6v-2z"/></svg>',
+dup:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M8 8h12v13H8zm-5-5h12v3H6v10H3z"/></svg>',
 swap:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4L3 8l4 4V9h11V7H7zm10 16l4-4-4-4v3H6v2h11z"/></svg>',
 trash:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>',
+gear:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a9 9 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a9 9 0 0 0-2-1.2L16 3h-4l-.5 2.6a9 9 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A9 9 0 0 0 7 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a9 9 0 0 0 2 1.2L12 21h4l.5-2.6a9 9 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z" transform="scale(.92) translate(1,1)"/></svg>',
 grid:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>',
 list:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>',
 refresh:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L6 7l6 6V9a6 6 0 1 1-6 6H4a8 8 0 1 0 8-10z"/></svg>',
 out:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.4 1.4L18.2 11H8v2h10.2l-2.6 2.6L17 17l5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/></svg>'};
+const extOf=n=>(n.split(".").pop()||"").toLowerCase();
+function categoryOf(f){
+  const e=extOf(f.name);
+  if(f.mime.startsWith("image/")||["jpg","jpeg","png","gif","webp","bmp","svg","heic"].includes(e))return"image";
+  if(f.mime.startsWith("video/")||["mp4","mkv","mov","webm","avi","3gp"].includes(e))return"video";
+  if(f.mime.startsWith("audio/")||["mp3","m4a","wav","ogg","flac","aac"].includes(e))return"audio";
+  if(e==="pdf"||["doc","docx","odt","rtf","txt","md","xls","xlsx","csv","ppt","pptx","epub"].includes(e))return"doc";
+  if(["zip","rar","7z","tar","gz"].includes(e))return"archive";
+  if(e==="apk")return"apk";
+  return"other";
+}
 function fileIcon(name,mime){
-  const ext=(name.split(".").pop()||"").toLowerCase();
+  const ext=extOf(name);
   if(mime?.startsWith("image/")||["jpg","jpeg","png","gif","webp","bmp","svg"].includes(ext))return I.file("#43a047","IMG");
   if(mime?.startsWith("video/")||["mp4","mkv","mov","webm","avi"].includes(ext))return I.file("#8e24aa","VID");
   if(mime?.startsWith("audio/")||["mp3","m4a","wav","ogg","flac"].includes(ext))return I.file("#ef6c00","MP3");
@@ -204,7 +278,7 @@ function fileIcon(name,mime){
   if(["xls","xlsx","csv","ods"].includes(ext))return I.file("#2e7d32","XLS");
   if(["ppt","pptx"].includes(ext))return I.file("#d84315","PPT");
   if(["zip","rar","7z","tar","gz"].includes(ext))return I.file("#546e7a","ZIP");
-  if(["apk"].includes(ext))return I.file("#00897b","APK");
+  if(ext==="apk")return I.file("#00897b","APK");
   if(["txt","md","json","log"].includes(ext))return I.file("#78909c","TXT");
   return I.file("#90a4ae",ext.slice(0,4).toUpperCase()||"FILE");
 }
@@ -213,9 +287,14 @@ const folderColor=n=>FOLDER_COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%FOL
 
 /* ---------- state ---------- */
 let client=null,phoneCodeHash=null,dialogs=[],msgs=[],offsetId=0,hasMore=false;
-let folders=[],folderMsg=null,view="files",curFolderId=null,curPath="",gridMode=localStorage.getItem("td_view")!=="list";
+let folders=[],folderState=null,folderStateMsgs=[],folderStateEncrypted=false;
+let view="home",curFolderId=null,curPath="",categoryFilter=null;
+let gridMode=localStorage.getItem("td_view")!=="list";
+let sortMode=localStorage.getItem("td_sort")||"name-asc";
+let selectMode=false;const selected=new Set();
 let transfers=[];
 const SYSTEM_FILES=new Set(["teledrive.folders.json","teledrive.index.json.gz"]);
+const SYSTEM_CAPTIONS=["#teledrive-folders","#teledrive-index","#teledrive-keybackup","#teledrive-icon"];
 
 function parseManifest(msg){
   const cap=msg.message||"";
@@ -225,14 +304,30 @@ function parseManifest(msg){
 function fileInfo(msg){
   const man=parseManifest(msg);
   const rawName=msg.file?.name||"";
-  const name=man?.n||rawName||(msg.message&&!msg.message.startsWith("td")?msg.message.slice(0,80):"file-"+msg.id);
+  const cap=msg.message||"";
+  const name=man?.n||rawName||(cap&&!cap.startsWith("td")&&!cap.startsWith("#teledrive")?cap.slice(0,80):"file-"+msg.id);
   return{msg,man,name,size:Number(man?.s||msg.file?.size||0),
     mime:man?.m||msg.file?.mimeType||"",date:msg.date?msg.date*1000:0,
-    path:man?.p||"",folderId:man?.fid||null,fav:!!man?.fv,trashed:!!man?.tr,
-    encrypted:(msg.message||"").startsWith("tde1:")||(msg.message||"").startsWith("tdk1:"),
-    system:SYSTEM_FILES.has(rawName)||SYSTEM_FILES.has(name)};
+    path:man?.p||"",folderId:man?.fid||null,fav:!!man?.fv,
+    hidden:!!man?.hd,archived:!!man?.ar,trashed:!!man?.tr,trashedAt:man?.tr||0,
+    hash:man?.h||"",partCount:man?.pc||0,partIndex:man?.pi||0,
+    encrypted:cap.startsWith("tde1:")||cap.startsWith("tdk1:")||!!man?.e,
+    system:SYSTEM_FILES.has(rawName)||SYSTEM_FILES.has(name)||SYSTEM_CAPTIONS.some(p=>cap.startsWith(p))};
 }
-function fmtSize(n){if(!n)return"";n=Number(n);
+const allFiles=()=>msgs.map(fileInfo).filter(f=>f.msg.media&&!f.system);
+/* part ফাইল: একই man.id-র partগুলো একটা ফাইল হিসেবে দেখাও */
+function dedupeParts(list){
+  const seen=new Map(),out=[];
+  for(const f of list){
+    if(f.partCount>1&&f.man?.id){
+      const prev=seen.get(f.man.id);
+      if(!prev){seen.set(f.man.id,f);out.push(f);}
+      else if(f.partIndex<prev.partIndex){out[out.indexOf(prev)]=f;seen.set(f.man.id,f);}
+    }else out.push(f);
+  }
+  return out;
+}
+function fmtSize(n){if(!n)return"0 B";n=Number(n);
 if(n>=1073741824)return(n/1073741824).toFixed(2)+" GB";
 if(n>=1048576)return(n/1048576).toFixed(1)+" MB";
 if(n>=1024)return Math.round(n/1024)+" KB";return n+" B";}
@@ -266,25 +361,23 @@ try{await client.invoke(new Api.auth.LogOut());}catch(e){}
 localStorage.removeItem("td_session");location.reload();};
 
 /* ---------- nav ---------- */
-const NAV=[["files","আমার ফাইল",I.home],["recent","সাম্প্রতিক",I.clock],
-["fav","প্রিয়",I.star],["transfers","Transfers",I.swap],["trash","Trash",I.trash]];
+const NAV=[["home","Home",I.home],["files","আমার ফাইল",I.files],["gallery","Gallery",I.gallery],
+["recent","সাম্প্রতিক",I.clock],["fav","প্রিয়",I.star],["hidden","লুকানো",I.eyeOff],
+["archived","Archive",I.archive],["duplicates","Duplicate",I.dup],
+["transfers","Transfers",I.swap],["trash","Trash",I.trash],["settings","Settings",I.gear]];
 function buildNav(){
   const html=NAV.map(([v,label,ic])=>`<button data-v="${v}" class="${view===v?'on':''}">${ic}<span>${label}</span></button>`).join("");
   $("side").innerHTML=html;$("bottomNav").innerHTML=html;
   document.querySelectorAll("#side button,#bottomNav button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 }
-function setView(v){view=v;buildNav();
-  $("transfers").style.display=v==="transfers"?"block":"none";
-  $("filesPane").style.display=v==="transfers"?"none":"block";
-  $("fab").style.display=v==="files"?"flex":"none";
-  render();}
+function setView(v){view=v;categoryFilter=null;selectMode=false;selected.clear();buildNav();render();}
 $("viewBtn").innerHTML=gridMode?I.list:I.grid;
 $("viewBtn").onclick=()=>{gridMode=!gridMode;localStorage.setItem("td_view",gridMode?"grid":"list");
 $("viewBtn").innerHTML=gridMode?I.list:I.grid;render();};
 $("refreshBtn").innerHTML=I.refresh;
 $("logoutBtn").innerHTML=I.out;
 $("refreshBtn").onclick=()=>loadFiles(false);
-$("search").oninput=render;
+$("search").oninput=()=>{if(view==="home"||view==="settings")view="files";buildNav();render();};
 
 /* ---------- data ---------- */
 function curDialog(){return dialogs[parseInt($("channelSel").value,10)];}
@@ -301,11 +394,11 @@ async function afterLogin(){
   if(idx>=0)sel.value=dialogs.indexOf(chans[idx]);
   sel.onchange=()=>{localStorage.setItem("td_channel",String(curDialog()?.id||""));
     curFolderId=null;curPath="";loadFiles(false);};
-  buildNav();loadFiles(false);
+  buildNav();loadFiles(false);startBotPolling();
 }
 async function loadFiles(more){
   const dialog=curDialog();if(!dialog)return;
-  if(!more){$("count").textContent="ফাইল আসছে...";}
+  if(!more)$("count").textContent="ফাইল আসছে...";
   try{
     const got=await client.getMessages(dialog.entity,{limit:200,offsetId:more?offsetId:0});
     if(!more)msgs=[];
@@ -317,27 +410,61 @@ async function loadFiles(more){
   }catch(e){toast("Error: "+e.message);}
 }
 async function loadFolders(){
-  folders=[];folderMsg=null;
-  const infos=msgs.map(fileInfo);
-  const fm=infos.filter(f=>(f.msg.file?.name||f.name)==="teledrive.folders.json")
-    .sort((a,b)=>b.date-a.date)[0];
-  if(!fm)return;
-  folderMsg=fm.msg;
+  folders=[];folderState=null;folderStateMsgs=[];folderStateEncrypted=false;
+  const cands=msgs.map(fileInfo)
+    .filter(f=>(f.msg.file?.name||f.name)==="teledrive.folders.json"||(f.msg.message||"").startsWith("#teledrive-folders"))
+    .sort((a,b)=>b.msg.id-a.msg.id);
+  if(!cands.length)return;
+  folderStateMsgs=cands.map(f=>f.msg);
   try{
-    const buf=await client.downloadMedia(fm.msg,{});
-    const text=new TextDecoder().decode(buf);
-    const data=JSON.parse(text);
-    folders=(data.f||[]).filter(f=>!f.tr);
-  }catch(e){/* folder না পেলে path দিয়েই চলবে */}
+    const buf=await client.downloadMedia(cands[0].msg,{});
+    const bytes=new Uint8Array(buf);
+    if(bytes.length>=4&&bytes[0]===0x54&&bytes[1]===0x44&&bytes[2]===0x46&&bytes[3]===0x53){
+      folderStateEncrypted=true;return;
+    }
+    folderState=JSON.parse(new TextDecoder().decode(bytes));
+    folders=folderState.f||[];
+  }catch(e){folderState=null;}
+}
+/* folders.json নতুন করে publish (app-এর মতোই: নতুন upload, পুরনো delete) */
+async function publishFolders(){
+  if(folderStateEncrypted)throw new Error("Folder তথ্য encrypted, web থেকে folder বদলানো যাবে না — app থেকে করো");
+  if(!folderState)folderState={v:1,f:[],d:[]};
+  folderState.f=folders;
+  const blob=new Blob([JSON.stringify(folderState)],{type:"application/json"});
+  const file=new File([blob],"teledrive.folders.json",{type:"application/json"});
+  const sent=await client.sendFile(curDialog().entity,{file,caption:"#teledrive-folders",forceDocument:true});
+  const oldIds=folderStateMsgs.map(m=>m.id).filter(id=>id!==sent.id);
+  if(oldIds.length)await client.deleteMessages(curDialog().entity,oldIds,{revoke:true});
+  msgs=msgs.filter(m=>!oldIds.includes(m.id));
+  if(!msgs.some(m=>m.id===sent.id))msgs.unshift(sent);
+  folderStateMsgs=[sent];
+}
+const folderById=id=>folders.find(f=>f.id===id);
+function folderPathOf(id){
+  const parts=[];let f=folderById(id),guard=0;
+  while(f&&guard++<50){parts.unshift(f.n);f=folderById(f.p);}
+  return parts.join("/");
+}
+function folderDescendants(id){
+  const out=[];const stack=[id];
+  while(stack.length){const cur=stack.pop();
+    for(const f of folders)if(f.p===cur){out.push(f.id);stack.push(f.id);}}
+  return out;
 }
 function childFolders(){
-  if(view!=="files"||$("search").value.trim())return[];
-  let list=folders.filter(f=>(f.p||null)===(curFolderId||null));
-  // folders.json না থাকলে manifest path থেকে folder বানাও
+  const q=$("search").value.trim();
+  if(q||categoryFilter)return[];
+  if(view==="trash")return folders.filter(f=>f.tr);
+  if(view==="hidden")return folders.filter(f=>f.hd&&!f.tr);
+  if(view==="archived")return folders.filter(f=>f.ar&&!f.tr);
+  if(view==="fav")return folders.filter(f=>f.fv&&!f.tr);
+  if(view!=="files")return[];
+  let list=folders.filter(f=>(f.p||null)===(curFolderId||null)&&!f.tr&&!f.hd&&!f.ar);
   if(!folders.length){
     const names=new Set();
-    for(const f of msgs.map(fileInfo)){
-      if(f.system||!f.path)continue;
+    for(const f of allFiles()){
+      if(!f.path||f.trashed)continue;
       const parts=f.path.split("/");
       const curParts=curPath?curPath.split("/"):[];
       if(parts.length>curParts.length&&curParts.every((p,i)=>parts[i]===p))
@@ -347,29 +474,46 @@ function childFolders(){
   }
   return list.sort((a,b)=>a.n.localeCompare(b.n));
 }
+function sortFiles(list){
+  const[field,dir]=sortMode.split("-");const s=dir==="desc"?-1:1;
+  return list.sort((a,b)=>{
+    if(view==="recent")return b.date-a.date;
+    if(field==="size")return s*(a.size-b.size);
+    if(field==="date")return s*(a.date-b.date);
+    return s*a.name.localeCompare(b.name);
+  });
+}
 function visibleFiles(){
   const q=$("search").value.trim().toLowerCase();
-  let list=msgs.map(fileInfo).filter(f=>f.msg.media&&!f.system);
+  let list=dedupeParts(allFiles());
   if(view==="trash")list=list.filter(f=>f.trashed);
   else list=list.filter(f=>!f.trashed);
-  if(view==="fav")list=list.filter(f=>f.fav);
-  if(view==="files"&&!q){
+  if(view==="fav")list=list.filter(f=>f.fav&&!f.hidden&&!f.archived);
+  if(view==="hidden")list=list.filter(f=>f.hidden);
+  if(view==="archived")list=list.filter(f=>f.archived);
+  if(view==="gallery")list=list.filter(f=>["image","video"].includes(categoryOf(f))&&!f.hidden&&!f.archived);
+  if(categoryFilter)list=list.filter(f=>categoryOf(f)===categoryFilter&&!f.hidden&&!f.archived);
+  if(view==="files"&&!q&&!categoryFilter){
     list=list.filter(f=>{
+      if(f.hidden||f.archived)return false;
       if(curFolderId)return f.folderId===curFolderId;
       if(curPath)return f.path===curPath;
       return !f.folderId&&!f.path;
     });
   }
   if(q)list=list.filter(f=>f.name.toLowerCase().includes(q));
-  list.sort((a,b)=>view==="recent"?b.date-a.date:a.name.localeCompare(b.name));
-  return list;
+  return sortFiles(list);
 }
+const VIEW_TITLES={recent:"সাম্প্রতিক",fav:"প্রিয়",hidden:"লুকানো",archived:"Archive",
+trash:"Trash",gallery:"Gallery"};
+const CAT_LABELS={image:"ছবি",video:"ভিডিও",audio:"অডিও",doc:"Document",archive:"Archive ফাইল",apk:"APK",other:"অন্যান্য"};
 function crumbsHtml(){
-  if(view!=="files")return`<button data-crumb="root">${{recent:"সাম্প্রতিক",fav:"প্রিয়",trash:"Trash"}[view]||""}</button>`;
+  if(categoryFilter)return`<button data-crumb="root">আমার ফাইল</button><span class="sep">›</span><button>${CAT_LABELS[categoryFilter]}</button>`;
+  if(view!=="files")return`<button data-crumb="root">${VIEW_TITLES[view]||""}</button>`;
   let html=`<button data-crumb="root">আমার ফাইল</button>`;
   if(curFolderId){
-    const chain=[];let f=folders.find(x=>x.id===curFolderId);
-    while(f){chain.unshift(f);f=folders.find(x=>x.id===f.p);}
+    const chain=[];let f=folderById(curFolderId),guard=0;
+    while(f&&guard++<50){chain.unshift(f);f=folderById(f.p);}
     chain.forEach(f=>{html+=`<span class="sep">›</span><button data-crumb="${esc(f.id)}">${esc(f.n)}</button>`;});
   }else if(curPath){
     const parts=curPath.split("/");
@@ -377,41 +521,90 @@ function crumbsHtml(){
   }
   return html;
 }
+function renderToolbar(){
+  const bar=$("toolbar");
+  if(view==="home"||view==="settings"||view==="transfers"||view==="duplicates"){bar.innerHTML="";return;}
+  let html="";
+  if(view==="files")html+=`<button class="toolBtn" id="newFolderBtn">📁 নতুন folder</button>
+    <button class="toolBtn" id="newNoteBtn">📝 নতুন note</button>`;
+  if(view==="trash")html+=`<button class="toolBtn" id="emptyTrashBtn">🗑 Trash খালি করো</button>`;
+  html+=`<button class="toolBtn ${selectMode?'on':''}" id="selectBtn">${selectMode?"✓ বাছাই শেষ":"☑ বাছাই করো"}</button>
+  <select id="sortSel" title="সাজাও">
+    <option value="name-asc">নাম ↑</option><option value="name-desc">নাম ↓</option>
+    <option value="date-desc">নতুন আগে</option><option value="date-asc">পুরনো আগে</option>
+    <option value="size-desc">বড় আগে</option><option value="size-asc">ছোট আগে</option>
+  </select>`;
+  bar.innerHTML=html;
+  const ss=$("sortSel");ss.value=sortMode;
+  ss.onchange=()=>{sortMode=ss.value;localStorage.setItem("td_sort",sortMode);render();};
+  $("selectBtn").onclick=()=>{selectMode=!selectMode;if(!selectMode)selected.clear();render();};
+  const nf=$("newFolderBtn");if(nf)nf.onclick=createFolder;
+  const nn=$("newNoteBtn");if(nn)nn.onclick=()=>openNoteEditor(null);
+  const et=$("emptyTrashBtn");if(et)et.onclick=emptyTrash;
+}
 function render(){
-  if(view==="transfers"){renderTransfers();return;}
+  $("homePane").style.display=view==="home"?"block":"none";
+  $("filesPane").style.display=["home","transfers","duplicates","settings"].includes(view)?"none":"block";
+  $("transfers").style.display=view==="transfers"?"block":"none";
+  $("dupPane").style.display=view==="duplicates"?"block":"none";
+  $("settingsPane").style.display=view==="settings"?"block":"none";
+  $("fab").style.display=view==="files"?"flex":"none";
+  renderToolbar();renderBulk();
+  if(view==="home")return renderHome();
+  if(view==="transfers")return renderTransfers();
+  if(view==="duplicates")return renderDuplicates();
+  if(view==="settings")return renderSettings();
   $("crumbs").innerHTML=crumbsHtml();
   document.querySelectorAll("#crumbs button").forEach(b=>b.onclick=()=>{
-    if(b.dataset.crumb==="root"){curFolderId=null;curPath="";}
+    if(b.dataset.crumb==="root"){curFolderId=null;curPath="";categoryFilter=null;if(view!=="files")setView("files");}
     else if(b.dataset.crumb){curFolderId=b.dataset.crumb;curPath="";}
     else if(b.dataset.crumbPath){curPath=b.dataset.crumbPath;curFolderId=null;}
     render();});
   const fl=childFolders(),files=visibleFiles();
   const grid=$("grid");grid.className=gridMode?"":"list";grid.innerHTML="";
-  $("count").textContent=(fl.length?fl.length+"টা folder • ":"")+files.length+"টা ফাইল"+
-    (hasMore?" (আরো আছে, নিচে দেখাও)":"");
+  const totalSize=files.reduce((a,f)=>a+f.size,0);
+  $("count").textContent=(fl.length?fl.length+"টা folder • ":"")+files.length+"টা ফাইল • "+fmtSize(totalSize)+
+    (hasMore?" (আরো আছে, নিচে দেখাও)":"")+
+    (folderStateEncrypted?" • 🔒 folder তথ্য encrypted":"");
   if(!fl.length&&!files.length){
     grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">📂</div>${
-      $("search").value.trim()?"খুঁজে পাওয়া যায়নি।":"এখানে এখনো কিছু নেই।<br>Upload বাটনে ফাইল রাখো।"}</div>`;
+      $("search").value.trim()?"খুঁজে পাওয়া যায়নি।":view==="trash"?"Trash খালি।":"এখানে এখনো কিছু নেই।"}</div>`;
   }
   for(const f of fl){
     const el=document.createElement("div");el.className="item";
-    el.innerHTML=`<div class="thumb">${I.folder(folderColor(f.n))}</div>
-      <div class="name">${esc(f.n)}</div><div class="meta">Folder</div>`;
-    el.onclick=()=>{if(f.byPath){curPath=curPath?curPath+"/"+f.n:f.n;curFolderId=null;}
-      else{curFolderId=f.id;curPath="";}render();};
+    el.innerHTML=`${f.fv?'<span class="fav">★</span>':""}
+      ${f.byPath?"":'<button class="menuBtn" title="আরো">⋮</button>'}
+      <div class="thumb">${I.folder(folderColor(f.n))}</div>
+      <div class="name">${esc(f.n)}</div>
+      <div class="meta">Folder${f.tr?" • "+fmtDate(f.tr):""}</div>`;
+    el.onclick=()=>{
+      if(view==="trash"||view==="hidden"||view==="archived"||view==="fav"){if(!f.byPath)openFolderMenu(f,el);return;}
+      if(f.byPath){curPath=curPath?curPath+"/"+f.n:f.n;curFolderId=null;}
+      else{curFolderId=f.id;curPath="";}
+      render();};
+    const mb=el.querySelector(".menuBtn");
+    if(mb)mb.onclick=e=>{e.stopPropagation();openFolderMenu(f,mb);};
     grid.appendChild(el);
   }
   for(const f of files){
-    const el=document.createElement("div");el.className="item";
-    el.innerHTML=`${f.fav?'<span class="fav">★</span>':""}
+    const el=document.createElement("div");
+    el.className="item"+(selected.has(f.msg.id)?" sel":"");
+    el.innerHTML=`${selectMode?`<span class="check">${selected.has(f.msg.id)?"✓":""}</span>`:
+      f.fav?'<span class="fav">★</span>':""}
       <button class="menuBtn" title="আরো">⋮</button>
       <div class="thumb">${fileIcon(f.name,f.mime)}</div>
       <div class="name">${esc(f.name)}${f.encrypted?" 🔒":""}</div>
-      <div class="meta">${fmtSize(f.size)}${f.date?" • "+fmtDate(f.date):""}</div>`;
-    el.onclick=()=>preview(f);
+      <div class="meta">${fmtSize(f.size)}${f.date?" • "+fmtDate(f.date):""}${f.partCount>1?" • "+f.partCount+" part":""}</div>`;
+    el.onclick=()=>{
+      if(selectMode){
+        selected.has(f.msg.id)?selected.delete(f.msg.id):selected.add(f.msg.id);
+        render();return;
+      }
+      preview(f);};
     el.querySelector(".menuBtn").onclick=e=>{e.stopPropagation();openMenu(f,e.currentTarget);};
     grid.appendChild(el);
-    if(f.mime.startsWith("image/")&&f.size<8*1048576)loadThumb(f,el.querySelector(".thumb"));
+    if(f.mime.startsWith("image/")&&f.size<8*1048576&&!f.encrypted)
+      loadThumb(f,el.querySelector(".thumb"));
   }
   $("moreBtn").style.display=hasMore?"block":"none";
 }
@@ -427,8 +620,253 @@ async function loadThumb(f,box){
     box.innerHTML=`<img src="${thumbCache.get(f.msg.id)}" alt="">`;
   }catch(e){}
 }
+function renderHome(){
+  const files=dedupeParts(allFiles()).filter(f=>!f.trashed);
+  const total=files.reduce((a,f)=>a+f.size,0);
+  const cats={};let fav=0,trashN=0;
+  for(const f of dedupeParts(allFiles())){
+    if(f.trashed){trashN++;continue;}
+    const c=categoryOf(f);cats[c]=cats[c]||{n:0,s:0};cats[c].n++;cats[c].s+=f.size;
+    if(f.fav)fav++;
+  }
+  const recent=[...files].sort((a,b)=>b.date-a.date).slice(0,8);
+  $("homePane").innerHTML=`
+  <h2 style="margin-bottom:4px">Talhah Drive</h2>
+  <p style="color:var(--mut);font-size:13.5px;margin-bottom:16px">${esc(curDialog()?.title||"")} • ${files.length}টা ফাইল • মোট ${fmtSize(total)}${hasMore?" (আরো ফাইল load বাকি)":""}</p>
+  <div class="statGrid">
+    ${Object.keys(CAT_LABELS).filter(c=>cats[c]).map(c=>`
+      <div class="stat" data-cat="${c}"><div class="n">${cats[c].n}</div>
+      <div class="l">${CAT_LABELS[c]} • ${fmtSize(cats[c].s)}</div></div>`).join("")}
+    <div class="stat" data-go="fav"><div class="n">${fav}</div><div class="l">★ প্রিয়</div></div>
+    <div class="stat" data-go="trash"><div class="n">${trashN}</div><div class="l">🗑 Trash</div></div>
+    <div class="stat" data-go="duplicates"><div class="n">⧉</div><div class="l">Duplicate খুঁজো</div></div>
+  </div>
+  <div class="card"><h3>সাম্প্রতিক ফাইল</h3><div class="sub">সবশেষে ওঠা ফাইলগুলো</div>
+  ${recent.length?recent.map(f=>`<div class="kv"><span style="word-break:break-all">${esc(f.name)}</span><b>${fmtSize(f.size)}</b></div>`).join(""):"<p>এখনো ফাইল নেই</p>"}
+  </div>
+  <div class="card"><h3>Storage</h3>
+  <div class="kv"><span>মোট ফাইল</span><b>${files.length}টা</b></div>
+  <div class="kv"><span>মোট জায়গা</span><b>${fmtSize(total)}</b></div>
+  <div class="kv"><span>Folder</span><b>${folders.filter(f=>!f.tr).length}টা</b></div>
+  <div class="kv"><span>Channel</span><b>${esc(curDialog()?.title||"")}</b></div>
+  <p class="sub" style="margin-top:10px">Telegram channel-এ জায়গা কার্যত unlimited। উপরের হিসাব load হওয়া ফাইলের${hasMore?" — আরো দেখতে ফাইলের পেজে “আরো ফাইল দেখাও” চাপো":""}।</p></div>`;
+  $("homePane").querySelectorAll("[data-cat]").forEach(el=>el.onclick=()=>{
+    categoryFilter=el.dataset.cat;view="files";buildNav();render();});
+  $("homePane").querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>setView(el.dataset.go));
+}
 
-/* ---------- transfers ---------- */
+/* ---------- modal ---------- */
+function openModal(html){$("modalBox").innerHTML=html;$("modalWrap").style.display="flex";}
+function closeModal(){$("modalWrap").style.display="none";$("modalBox").innerHTML="";}
+$("modalWrap").addEventListener("click",e=>{if(e.target===$("modalWrap"))closeModal();});
+
+/* ---------- manifest edit (rename/fav/trash/move/hide/archive) ---------- */
+async function editManifest(f,changes){
+  if(f.encrypted)throw new Error("Encrypted ফাইলের তথ্য web থেকে বদলানো যাবে না — app থেকে করো");
+  const now=Date.now();
+  const base=f.man||{v:1,id:uuid(),n:f.name,p:f.path,m:f.mime||"application/octet-stream",
+    s:f.size,ct:f.date||now,mt:now};
+  const man={...base,...changes,mt:now};
+  for(const k of Object.keys(man))if(man[k]===null||man[k]===false&&["fv","hd","ar"].includes(k))delete man[k];
+  await client.editMessage(curDialog().entity,{message:f.msg.id,text:"td1:"+JSON.stringify(man)});
+  f.msg.message="td1:"+JSON.stringify(man);
+}
+async function trashFile(f){await editManifest(f,{tr:Date.now()});}
+async function restoreFile(f){await editManifest(f,{tr:null});}
+async function deleteFileForever(f){
+  await client.deleteMessages(curDialog().entity,[f.msg.id],{revoke:true});
+  msgs=msgs.filter(x=>x.id!==f.msg.id);selected.delete(f.msg.id);
+}
+function folderOptionsHtml(excludeIds){
+  const opts=[`<option value="">📁 মূল জায়গা (root)</option>`];
+  const walk=(parent,depth)=>{
+    for(const f of folders.filter(x=>(x.p||null)===parent&&!x.tr).sort((a,b)=>a.n.localeCompare(b.n))){
+      if(excludeIds&&excludeIds.includes(f.id))continue;
+      opts.push(`<option value="${esc(f.id)}">${"　".repeat(depth)}📁 ${esc(f.n)}</option>`);
+      walk(f.id,depth+1);
+    }
+  };
+  walk(null,0);
+  return opts.join("");
+}
+function moveFileDialog(files){
+  openModal(`<h2>কোন folder-এ নেবে?</h2><p class="sub">${files.length}টা ফাইল সরানো হবে।</p>
+  <select id="moveSel">${folderOptionsHtml(null)}</select>
+  <div class="row"><button class="btnSec" id="mCancel">বাদ দাও</button>
+  <button class="btnPri" id="mOk">সরাও</button></div>`);
+  $("mCancel").onclick=closeModal;
+  $("mOk").onclick=async()=>{
+    const fid=$("moveSel").value||null;closeModal();
+    try{
+      for(const f of files)await editManifest(f,{fid,p:fid?folderPathOf(fid):""});
+      toast("সরানো হয়ে গেছে");selectMode=false;selected.clear();render();
+    }catch(e){toast("Error: "+e.message);}
+  };
+}
+
+/* ---------- folder ops ---------- */
+async function createFolder(){
+  const name=prompt("নতুন folder-এর নাম:");
+  if(!name||!name.trim())return;
+  try{
+    if(folderStateEncrypted)throw new Error("Folder তথ্য encrypted, web থেকে folder বানানো যাবে না — app থেকে বানাও, web-এ দেখাবে");
+    const now=Date.now();
+    folders.push({id:uuid(),p:curFolderId||null,n:name.trim(),ct:now,mt:now,ca:now});
+    await publishFolders();toast("Folder বানানো হয়েছে");render();
+  }catch(e){toast("Error: "+e.message);}
+}
+async function folderChange(f,changes){
+  Object.assign(f,changes);f.mt=Date.now();f.ca=Date.now();
+  for(const k of["fv","hd","ar"])if(f[k]===false)delete f[k];
+  if(f.tr===null)delete f.tr;
+  await publishFolders();render();
+}
+async function deleteFolderForever(f){
+  if(!confirm(`"${f.n}" folder চিরতরে মুছবে? ভেতরের ফাইলগুলো মূল জায়গায় চলে যাবে।`))return;
+  try{
+    const ids=[f.id,...folderDescendants(f.id)];
+    for(const file of allFiles().filter(x=>ids.includes(x.folderId)))
+      await editManifest(file,{fid:null,p:""});
+    folders=folders.filter(x=>!ids.includes(x.id));
+    if(!folderState)folderState={v:1,f:[],d:[]};
+    folderState.d=[...(folderState.d||[]),...ids.map(id=>({id,deletedAt:Date.now()}))];
+    await publishFolders();toast("Folder মুছে গেছে");render();
+  }catch(e){toast("Error: "+e.message);}
+}
+function openFolderMenu(f,anchor){
+  const items=[];
+  if(!f.tr)items.push(["open","📂 খোলো"]);
+  items.push(["rename","✏ নাম বদলাও"],["move","📁 অন্য folder-এ সরাও"],
+    ["fav",f.fv?"★ প্রিয় থেকে সরাও":"☆ প্রিয় করো"],
+    ["hide",f.hd?"👁 লুকানো থেকে তোলো":"🙈 লুকাও"],
+    ["archive",f.ar?"📤 Archive থেকে তোলো":"📦 Archive করো"]);
+  if(f.tr)items.push(["restore","↩ ফিরিয়ে আনো"],["delForever","🗑 চিরতরে মুছো"]);
+  else items.push(["trash","🗑 Trash-এ পাঠাও"]);
+  showMenu(items,anchor,async a=>{
+    try{
+      if(a==="open"){view="files";curFolderId=f.id;curPath="";buildNav();render();}
+      else if(a==="rename"){const n=prompt("নতুন নাম:",f.n);if(n&&n.trim()&&n!==f.n){
+        await folderChange(f,{n:n.trim()});
+        for(const file of allFiles().filter(x=>x.folderId===f.id))
+          await editManifest(file,{p:folderPathOf(f.id)});
+        toast("নাম বদলে গেছে");render();}}
+      else if(a==="move"){
+        openModal(`<h2>"${esc(f.n)}" কোথায় সরাবে?</h2>
+        <select id="moveSel">${folderOptionsHtml([f.id,...folderDescendants(f.id)])}</select>
+        <div class="row"><button class="btnSec" id="mCancel">বাদ দাও</button>
+        <button class="btnPri" id="mOk">সরাও</button></div>`);
+        $("mCancel").onclick=closeModal;
+        $("mOk").onclick=async()=>{const p=$("moveSel").value||null;closeModal();
+          try{await folderChange(f,{p});toast("সরানো হয়েছে");}catch(e){toast("Error: "+e.message);}};
+      }
+      else if(a==="fav")await folderChange(f,{fv:!f.fv});
+      else if(a==="hide")await folderChange(f,{hd:!f.hd});
+      else if(a==="archive")await folderChange(f,{ar:!f.ar});
+      else if(a==="trash"){
+        const ids=[f.id,...folderDescendants(f.id)];const now=Date.now();
+        for(const x of folders)if(ids.includes(x.id)){x.tr=now;x.pt=x.p||null;x.mt=now;x.ca=now;}
+        for(const file of allFiles().filter(x=>ids.includes(x.folderId)&&!x.trashed))
+          await trashFile(file);
+        await publishFolders();toast("Trash-এ গেছে");render();
+      }
+      else if(a==="restore"){
+        const ids=[f.id,...folderDescendants(f.id)];
+        for(const x of folders)if(ids.includes(x.id)){delete x.tr;x.mt=Date.now();x.ca=Date.now();}
+        await publishFolders();toast("ফিরিয়ে আনা হয়েছে");render();
+      }
+      else if(a==="delForever")await deleteFolderForever(f);
+    }catch(e){toast("Error: "+e.message);}
+  });
+}
+async function emptyTrash(){
+  const files=dedupeParts(allFiles()).filter(f=>f.trashed);
+  const fl=folders.filter(f=>f.tr);
+  if(!files.length&&!fl.length){toast("Trash ইতিমধ্যে খালি");return;}
+  if(!confirm(`Trash-এর ${files.length}টা ফাইল আর ${fl.length}টা folder চিরতরে মুছবে? ফেরানো যাবে না।`))return;
+  try{
+    for(const f of files)await deleteFileForever(f);
+    if(fl.length){
+      const ids=fl.map(f=>f.id);
+      folders=folders.filter(x=>!ids.includes(x.id));
+      if(!folderState)folderState={v:1,f:[],d:[]};
+      folderState.d=[...(folderState.d||[]),...ids.map(id=>({id,deletedAt:Date.now()}))];
+      await publishFolders();
+    }
+    toast("Trash খালি হয়ে গেছে");render();
+  }catch(e){toast("Error: "+e.message);}
+}
+
+/* ---------- bulk / multi-select ---------- */
+function selectedFiles(){return dedupeParts(allFiles()).filter(f=>selected.has(f.msg.id));}
+function renderBulk(){
+  const bar=$("bulkBar");
+  if(!selectMode||!selected.size){bar.style.display="none";return;}
+  bar.style.display="flex";
+  const inTrash=view==="trash";
+  bar.innerHTML=`<span><b>${selected.size}</b>টা বাছাই</span>
+  <button data-b="dl">⬇ Download</button>
+  ${inTrash?`<button data-b="restore">↩ ফেরাও</button><button data-b="del" class="danger">🗑 চিরতরে মুছো</button>`
+    :`<button data-b="fav">★ প্রিয়</button><button data-b="move">📁 সরাও</button>
+      <button data-b="hide">🙈 লুকাও</button><button data-b="archive">📦 Archive</button>
+      <button data-b="trash" class="danger">🗑 Trash</button>`}
+  <button data-b="clear">✕</button>`;
+  bar.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+    const files=selectedFiles();const a=b.dataset.b;
+    try{
+      if(a==="clear"){selected.clear();}
+      else if(a==="dl"){for(const f of files)await saveFile(f);}
+      else if(a==="move"){moveFileDialog(files);return;}
+      else if(a==="fav"){for(const f of files)await editManifest(f,{fv:true});toast("প্রিয় করা হয়েছে");}
+      else if(a==="hide"){for(const f of files)await editManifest(f,{hd:true});toast("লুকানো হয়েছে");}
+      else if(a==="archive"){for(const f of files)await editManifest(f,{ar:true});toast("Archive হয়েছে");}
+      else if(a==="trash"){for(const f of files)await trashFile(f);toast("Trash-এ গেছে");}
+      else if(a==="restore"){for(const f of files)await restoreFile(f);toast("ফিরিয়ে আনা হয়েছে");}
+      else if(a==="del"){if(!confirm(files.length+"টা ফাইল চিরতরে মুছবে?"))return;
+        for(const f of files)await deleteFileForever(f);toast("মুছে গেছে");}
+      if(a!=="dl"){selectMode=false;selected.clear();}
+      render();
+    }catch(e){toast("Error: "+e.message);}
+  });
+}
+
+/* ---------- duplicates ---------- */
+function duplicateGroups(){
+  const groups=new Map();
+  for(const f of dedupeParts(allFiles()).filter(x=>!x.trashed)){
+    const key=f.hash?"hash:"+f.hash:"name:"+f.name.toLowerCase()+":"+f.size;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(f);
+  }
+  return[...groups.values()].filter(g=>g.length>1)
+    .map(g=>g.sort((a,b)=>a.date-b.date))
+    .sort((a,b)=>(b.length-1)*b[0].size-(a.length-1)*a[0].size);
+}
+function renderDuplicates(){
+  const groups=duplicateGroups();
+  const wasted=groups.reduce((a,g)=>a+(g.length-1)*g[0].size,0);
+  $("dupPane").innerHTML=`<h2 style="margin-bottom:6px">Duplicate ফাইল</h2>
+  <p style="color:var(--mut);font-size:13.5px;margin-bottom:16px">${
+    groups.length?groups.length+"টা দল • বাড়তি copy মুছলে "+fmtSize(wasted)+" জায়গা বাঁচবে (সবচেয়ে পুরনোটা রেখে বাকিগুলো বাছাই করা আছে)"
+    :"কোনো duplicate পাওয়া যায়নি।"}${hasMore?" আরো ফাইল load করলে আরো পাওয়া যেতে পারে।":""}</p>
+  ${groups.map((g,gi)=>`<div class="dupGroup"><h4>${esc(g[0].name)}</h4>
+    <p style="color:var(--mut);font-size:12.5px">${g.length}টা copy • প্রতিটা ${fmtSize(g[0].size)}</p>
+    ${g.map((f,i)=>`<label class="dupRow"><input type="checkbox" data-dup="${f.msg.id}" ${i>0?"checked":""}>
+      <span style="flex:1;word-break:break-all">${esc(f.path||"মূল জায়গা")} • ${fmtDate(f.date)}${i===0?" • <b>আসল (রাখা হবে)</b>":""}</span></label>`).join("")}
+  </div>`).join("")}
+  ${groups.length?`<button class="bigBtn" id="dupTrashBtn" style="max-width:420px">বাছাই করা copy Trash-এ পাঠাও</button>`:""}`;
+  const btn=$("dupTrashBtn");
+  if(btn)btn.onclick=async()=>{
+    const ids=[...$("dupPane").querySelectorAll("[data-dup]:checked")].map(x=>Number(x.dataset.dup));
+    if(!ids.length){toast("কিছু বাছাই করা নেই");return;}
+    if(!confirm(ids.length+"টা duplicate copy Trash-এ পাঠাবে?"))return;
+    try{
+      for(const f of allFiles().filter(x=>ids.includes(x.msg.id)))await trashFile(f);
+      toast(ids.length+"টা Trash-এ গেছে");render();
+    }catch(e){toast("Error: "+e.message);}
+  };
+}
+
+/* ---------- transfers / download / preview ---------- */
 function addTransfer(name,kind){
   const t={name,kind,pct:0,state:"চলছে"};transfers.unshift(t);renderTransfers();return t;
 }
@@ -439,15 +877,21 @@ function renderTransfers(){
     <div class="tMeta">${t.kind} • ${t.state}${t.pct!=null?" • "+t.pct+"%":""}</div>
     <div class="barWrap"><div class="barFill ${t.state==="হয়ে গেছে"?"done":""}" style="width:${t.pct||0}%"></div></div></div>`).join("");
 }
-
-/* ---------- download / preview / share ---------- */
 async function downloadBlob(f){
   const t=addTransfer(f.name,"Download");
   try{
-    const buf=await client.downloadMedia(f.msg,{progressCallback:(done,total)=>{
-      if(total){t.pct=Math.round(Number(done)/Number(total)*100);renderTransfers();}}});
+    let parts=[f];
+    if(f.partCount>1&&f.man?.id){
+      parts=allFiles().filter(x=>x.man?.id===f.man.id).sort((a,b)=>a.partIndex-b.partIndex);
+    }
+    const chunks=[];
+    for(let i=0;i<parts.length;i++){
+      const buf=await client.downloadMedia(parts[i].msg,{progressCallback:(done,total)=>{
+        if(total){t.pct=Math.round((i+Number(done)/Number(total))/parts.length*100);renderTransfers();}}});
+      chunks.push(buf);
+    }
     t.pct=100;t.state="হয়ে গেছে";renderTransfers();
-    return new Blob([buf],{type:f.mime||"application/octet-stream"});
+    return new Blob(chunks,{type:f.mime||"application/octet-stream"});
   }catch(e){t.state="ব্যর্থ: "+e.message;renderTransfers();throw e;}
 }
 async function saveFile(f){
@@ -463,13 +907,21 @@ async function preview(f){
   ovFile=f;$("ovName").textContent=f.name;
   $("overlay").style.display="flex";
   const body=$("ovBody");body.innerHTML='<div id="ovMsg">আসছে... Transfers-এ % দেখো</div>';
+  if(f.encrypted){body.innerHTML='<div id="ovMsg">🔒 এই ফাইল encrypted — web-এ খুলবে না, app-এ passphrase দিয়ে খোলো।</div>';return;}
+  const e=extOf(f.name);
   const kind=f.mime.startsWith("image/")?"img":f.mime.startsWith("video/")?"video":
-    f.mime.startsWith("audio/")?"audio":(f.mime==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"))?"pdf":null;
+    f.mime.startsWith("audio/")?"audio":(f.mime==="application/pdf"||e==="pdf")?"pdf":
+    (f.mime.startsWith("text/")||["txt","md","json","log","csv"].includes(e))?"text":null;
   if(!kind){body.innerHTML=`<div id="ovMsg">এই ফাইলের preview browser-এ হবে না।<br>Download করে খোলো।</div>`;return;}
   if(f.size>300*1048576){body.innerHTML='<div id="ovMsg">ফাইলটা বড়, preview-এর বদলে Download করো।</div>';return;}
   try{
     const blob=await downloadBlob(f);
     if(ovFile!==f)return;
+    if(kind==="text"){
+      const text=await blob.text();
+      body.innerHTML="";const pre=document.createElement("pre");
+      pre.textContent=text.slice(0,200000);body.appendChild(pre);return;
+    }
     if(ovUrl)URL.revokeObjectURL(ovUrl);
     ovUrl=URL.createObjectURL(blob);
     body.innerHTML=kind==="img"?`<img src="${ovUrl}">`:
@@ -480,34 +932,86 @@ async function preview(f){
 }
 $("ovClose").onclick=()=>{$("overlay").style.display="none";$("ovBody").innerHTML="";ovFile=null;};
 $("ovDownload").onclick=()=>{if(ovFile)saveFile(ovFile);};
+$("ovShareLink").onclick=()=>{if(ovFile)openShareDialog(ovFile);};
+$("ovAi").onclick=()=>{if(ovFile)openAiDialog(ovFile);};
 
-/* ---------- file menu: rename / fav / share / delete ---------- */
+/* ---------- menu ---------- */
 function hideMenu(){$("menu").style.display="none";}
 document.addEventListener("click",e=>{if(!$("menu").contains(e.target))hideMenu();});
-async function editManifest(f,changes){
-  if(!f.man)throw new Error("এই ফাইলে app-এর তথ্য নেই, বদলানো যাবে না");
-  const man={...f.man,...changes};
-  await client.editMessage(curDialog().entity,{message:f.msg.id,text:"td1:"+JSON.stringify(man)});
-  f.msg.message="td1:"+JSON.stringify(man);
-}
-function openMenu(f,anchor){
+function showMenu(items,anchor,onPick){
   const m=$("menu");
-  m.innerHTML=`
-   <button data-a="open">👁 খোলো / Preview</button>
-   <button data-a="dl">⬇ Download</button>
-   <button data-a="share">↗ Share</button>
-   <button data-a="fav">${f.fav?"★ প্রিয় থেকে সরাও":"☆ প্রিয় করো"}</button>
-   <button data-a="rename">✏ নাম বদলাও</button>
-   <button data-a="del" class="danger">🗑 মুছে ফেলো</button>`;
+  m.innerHTML=items.map(([a,label])=>
+    `<button data-a="${a}" class="${["del","delForever","trash"].includes(a)?"danger":""}">${label}</button>`).join("");
   m.style.display="block";
   const r=anchor.getBoundingClientRect();
-  m.style.top=Math.min(innerHeight-m.offsetHeight-10,r.bottom+4)+"px";
+  m.style.top=Math.max(8,Math.min(innerHeight-m.offsetHeight-10,r.bottom+4))+"px";
   m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px";
-  m.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
-    hideMenu();const a=b.dataset.a;
+  m.querySelectorAll("button").forEach(b=>b.onclick=()=>{hideMenu();onPick(b.dataset.a);});
+}
+function fileVersions(f){
+  return dedupeParts(allFiles())
+    .filter(x=>x.name.toLowerCase()===f.name.toLowerCase()&&(x.folderId||null)===(f.folderId||null))
+    .sort((a,b)=>b.date-a.date);
+}
+function openDetails(f){
+  const versions=fileVersions(f);
+  openModal(`<h2>${esc(f.name)}</h2><p class="sub">ফাইলের তথ্য</p>
+  <div class="kv"><span>আকার</span><b>${fmtSize(f.size)}</b></div>
+  <div class="kv"><span>ধরন</span><b>${esc(f.mime||"—")}</b></div>
+  <div class="kv"><span>Folder</span><b>${esc(f.path||"মূল জায়গা")}</b></div>
+  <div class="kv"><span>তারিখ</span><b>${fmtDate(f.date)}</b></div>
+  ${f.hash?`<div class="kv"><span>Hash</span><b style="font-size:11px">${esc(f.hash.slice(0,24))}…</b></div>`:""}
+  ${f.partCount>1?`<div class="kv"><span>Part</span><b>${f.partCount}টা part-এ রাখা</b></div>`:""}
+  ${f.encrypted?`<div class="kv"><span>Encryption</span><b>🔒 Encrypted</b></div>`:""}
+  ${versions.length>1?`<h3 style="margin:16px 0 6px">Version history (${versions.length}টা)</h3>
+    ${versions.map((v,i)=>`<div class="kv"><span>${i===0?"সবশেষ":"আগের"} • ${fmtDate(v.date)} • ${fmtSize(v.size)}</span>
+      <button class="toolBtn" data-ver="${v.msg.id}">Download</button></div>`).join("")}`:""}
+  <div class="row"><button class="btnPri" id="mOk">ঠিক আছে</button></div>`);
+  $("mOk").onclick=closeModal;
+  $("modalBox").querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{
+    const v=allFiles().find(x=>x.msg.id===Number(b.dataset.ver));
+    if(v)saveFile(v);});
+}
+async function copyFile(f){
+  const now=Date.now();
+  const man={v:1,id:uuid(),n:f.name.replace(/(\.[^.]+)?$/," copy$1"),p:f.path,
+    m:f.mime||"application/octet-stream",s:f.size,ct:now,mt:now};
+  if(f.folderId)man.fid=f.folderId;
+  if(f.hash)man.h=f.hash;
+  try{
+    const sent=await client.sendFile(curDialog().entity,
+      {file:f.msg.media,caption:"td1:"+JSON.stringify(man),forceDocument:true});
+    if(sent&&!msgs.some(m=>m.id===sent.id))msgs.unshift(sent);
+  }catch(e){
+    const blob=await downloadBlob(f);
+    const file=new File([blob],man.n,{type:f.mime});
+    const sent=await client.sendFile(curDialog().entity,
+      {file,caption:"td1:"+JSON.stringify(man),forceDocument:true});
+    if(sent&&!msgs.some(m=>m.id===sent.id))msgs.unshift(sent);
+  }
+  toast("Copy বানানো হয়েছে");render();
+}
+function openMenu(f,anchor){
+  const items=[["open","👁 খোলো / Preview"],["dl","⬇ Download"],
+    ["link","🔗 Public link"],["share","↗ Share"],
+    ["ai","✨ AI (সারসংক্ষেপ/অনুবাদ/নাম)"],
+    ["fav",f.fav?"★ প্রিয় থেকে সরাও":"☆ প্রিয় করো"],
+    ["rename","✏ নাম বদলাও"],["move","📁 অন্য folder-এ সরাও"],
+    ["copy","⧉ Copy বানাও"],
+    ["hide",f.hidden?"👁 লুকানো থেকে তোলো":"🙈 লুকাও"],
+    ["archive",f.archived?"📤 Archive থেকে তোলো":"📦 Archive করো"],
+    ["details","ℹ তথ্য ও version"]];
+  if(["txt","md"].includes(extOf(f.name)))items.push(["note","📝 Note হিসেবে edit"]);
+  if(f.trashed)items.push(["restore","↩ ফিরিয়ে আনো"],["delForever","🗑 চিরতরে মুছো"]);
+  else items.push(["trash","🗑 Trash-এ পাঠাও"]);
+  showMenu(items,anchor,async a=>{
     try{
       if(a==="open")preview(f);
       else if(a==="dl")saveFile(f);
+      else if(a==="link")openShareDialog(f);
+      else if(a==="ai")openAiDialog(f);
+      else if(a==="details")openDetails(f);
+      else if(a==="note")openNoteEditor(f);
       else if(a==="share"){
         const blob=await downloadBlob(f);
         const file=new File([blob],f.name,{type:f.mime});
@@ -516,48 +1020,440 @@ function openMenu(f,anchor){
         else{await saveFile(f);toast("Share এই browser-এ নেই, download করে পাঠাও");}
       }
       else if(a==="fav"){await editManifest(f,{fv:!f.fav});toast(f.fav?"প্রিয় থেকে সরানো হয়েছে":"প্রিয় করা হয়েছে");render();}
+      else if(a==="hide"){await editManifest(f,{hd:!f.hidden});toast(f.hidden?"দেখানো হচ্ছে":"লুকানো হয়েছে");render();}
+      else if(a==="archive"){await editManifest(f,{ar:!f.archived});toast(f.archived?"Archive থেকে তোলা হয়েছে":"Archive হয়েছে");render();}
       else if(a==="rename"){
-        const n=prompt("নতুন নাম:",f.name);if(!n||n===f.name)return;
-        await editManifest(f,{n});toast("নাম বদলে গেছে");render();
+        const n=prompt("নতুন নাম:",f.name);if(!n||!n.trim()||n===f.name)return;
+        await editManifest(f,{n:n.trim()});toast("নাম বদলে গেছে");render();
       }
-      else if(a==="del"){
-        if(!confirm(`"${f.name}" মুছে ফেলবে? Telegram channel থেকেও যাবে।`))return;
-        await client.deleteMessages(curDialog().entity,[f.msg.id],{revoke:true});
-        msgs=msgs.filter(x=>x.id!==f.msg.id);toast("মুছে গেছে");render();
+      else if(a==="move")moveFileDialog([f]);
+      else if(a==="copy")await copyFile(f);
+      else if(a==="trash"){await trashFile(f);toast("Trash-এ গেছে — ফেরানো যাবে");render();}
+      else if(a==="restore"){await restoreFile(f);toast("ফিরিয়ে আনা হয়েছে");render();}
+      else if(a==="delForever"){
+        if(!confirm(`"${f.name}" চিরতরে মুছবে? Telegram channel থেকেও যাবে, ফেরানো যাবে না।`))return;
+        await deleteFileForever(f);toast("মুছে গেছে");render();
       }
     }catch(e){toast("Error: "+e.message);}
   });
 }
 
-/* ---------- upload (current folder-এ, app manifestসহ) ---------- */
+/* ---------- upload / note ---------- */
 $("fab").onclick=()=>$("uploadFile").click();
 $("uploadFile").onchange=e=>{uploadFiles([...e.target.files]);e.target.value="";};
 addEventListener("dragover",e=>{e.preventDefault();if(view==="files")$("dropHint").style.display="flex";});
 addEventListener("dragleave",e=>{if(!e.relatedTarget)$("dropHint").style.display="none";});
 addEventListener("drop",e=>{e.preventDefault();$("dropHint").style.display="none";
   if(view==="files"&&e.dataTransfer.files.length)uploadFiles([...e.dataTransfer.files]);});
-function folderPathOf(id){
-  const parts=[];let f=folders.find(x=>x.id===id);
-  while(f){parts.unshift(f.n);f=folders.find(x=>x.id===f.p);}
-  return parts.join("/");
+async function sha256Hex(file){
+  try{
+    if(file.size>200*1048576||!crypto.subtle)return null;
+    const buf=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+    return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){return null;}
+}
+async function uploadOne(file,folderId,path){
+  const t=addTransfer(file.name,"Upload");
+  try{
+    const now=Date.now();
+    const man={v:1,id:uuid(),n:file.name,p:path,m:file.type||"application/octet-stream",
+      s:file.size,ct:now,mt:now};
+    if(folderId)man.fid=folderId;
+    const hash=await sha256Hex(file);if(hash)man.h=hash;
+    const sent=await client.sendFile(curDialog().entity,{file,caption:"td1:"+JSON.stringify(man),
+      forceDocument:true,progressCallback:p=>{t.pct=Math.round(p*100);renderTransfers();}});
+    t.pct=100;t.state="হয়ে গেছে";renderTransfers();
+    if(sent&&!msgs.some(m=>m.id===sent.id))msgs.unshift(sent);
+    return sent;
+  }catch(e){t.state="ব্যর্থ: "+e.message;renderTransfers();throw e;}
 }
 async function uploadFiles(files){
   const dialog=curDialog();if(!dialog||!files.length)return;
   const path=curFolderId?folderPathOf(curFolderId):curPath;
   for(const file of files){
-    const t=addTransfer(file.name,"Upload");
-    try{
-      const now=Date.now();
-      const man={v:1,id:(crypto.randomUUID?crypto.randomUUID():"web-"+now+"-"+Math.random().toString(36).slice(2)),
-        n:file.name,p:path,m:file.type||"application/octet-stream",s:file.size,ct:now,mt:now};
-      if(curFolderId)man.fid=curFolderId;
-      await client.sendFile(dialog.entity,{file,caption:"td1:"+JSON.stringify(man),
-        forceDocument:true,progressCallback:p=>{t.pct=Math.round(p*100);renderTransfers();}});
-      t.pct=100;t.state="হয়ে গেছে";renderTransfers();
-      toast("Upload হয়ে গেছে: "+file.name);
-    }catch(e){t.state="ব্যর্থ: "+e.message;renderTransfers();toast("Error ("+file.name+"): "+e.message);}
+    try{await uploadOne(file,curFolderId,path);toast("Upload হয়ে গেছে: "+file.name);}
+    catch(e){toast("Error ("+file.name+"): "+e.message);}
   }
   loadFiles(false);
+}
+async function openNoteEditor(existing){
+  let title="",body="";
+  if(existing){
+    title=existing.name.replace(/\.(md|txt)$/i,"");
+    try{body=await(await downloadBlob(existing)).text();}
+    catch(e){toast("Error: "+e.message);return;}
+  }
+  openModal(`<h2>${existing?"Note edit":"নতুন note"}</h2>
+  <input id="noteTitle" placeholder="শিরোনাম" value="${esc(title)}">
+  <textarea id="noteBody" placeholder="এখানে লেখো...">${esc(body)}</textarea>
+  <div class="row"><button class="btnSec" id="mCancel">বাদ দাও</button>
+  <button class="btnPri" id="mOk">Save করো</button></div>`);
+  $("mCancel").onclick=closeModal;
+  $("mOk").onclick=async()=>{
+    const t=$("noteTitle").value.trim()||"Note";
+    const b=$("noteBody").value;closeModal();
+    try{
+      const file=new File([b],t+".md",{type:"text/markdown"});
+      const fid=existing?existing.folderId:curFolderId;
+      const path=existing?existing.path:(curFolderId?folderPathOf(curFolderId):curPath);
+      await uploadOne(file,fid,path);
+      if(existing)await trashFile(existing);
+      toast("Note save হয়েছে");loadFiles(false);
+    }catch(e){toast("Error: "+e.message);}
+  };
+}
+
+/* ---------- AI (Gemini, নিজের key) ---------- */
+function openAiDialog(f){
+  if(!S.geminiKey){
+    openModal(`<h2>✨ AI</h2><p class="sub">AI চালাতে তোমার নিজের Gemini API key লাগবে।
+    Settings-এ key বসাও (শুধু এই browser-এ থাকে)।</p>
+    <div class="row"><button class="btnSec" id="mCancel">বাদ দাও</button>
+    <button class="btnPri" id="mOk">Settings-এ যাও</button></div>`);
+    $("mCancel").onclick=closeModal;
+    $("mOk").onclick=()=>{closeModal();setView("settings");};
+    return;
+  }
+  openModal(`<h2>✨ AI — ${esc(f.name)}</h2>
+  <p class="sub">ফাইলটা download করে Gemini-তে পাঠানো হবে (তোমার নিজের key দিয়ে)।</p>
+  <div class="row">
+    <button class="btnPri" data-ai="summary">সারসংক্ষেপ</button>
+    <button class="btnPri" data-ai="translate">বাংলা অনুবাদ</button>
+    <button class="btnPri" data-ai="rename">সুন্দর নাম</button>
+  </div>
+  <div id="aiResult" style="margin-top:14px"></div>
+  <div class="row"><button class="btnSec" id="mCancel">বন্ধ করো</button></div>`);
+  $("mCancel").onclick=closeModal;
+  $("modalBox").querySelectorAll("[data-ai]").forEach(b=>b.onclick=async()=>{
+    const box=$("aiResult");
+    box.innerHTML='<p class="sub">AI কাজ করছে, অপেক্ষা করো...</p>';
+    try{
+      const text=await aiRun(f,b.dataset.ai);
+      box.innerHTML=`<div class="aiOut">${esc(text)}</div>
+      <div class="row"><button class="btnSec" id="aiCopy">Copy করো</button>
+      ${b.dataset.ai==="rename"?'<button class="btnPri" id="aiApply">এই নামটাই দাও</button>':""}</div>`;
+      $("aiCopy").onclick=()=>{navigator.clipboard?.writeText(text);toast("Copy হয়েছে");};
+      const ap=$("aiApply");
+      if(ap)ap.onclick=async()=>{
+        try{await editManifest(f,{n:text.trim()});closeModal();toast("নাম বদলে গেছে");render();}
+        catch(e){toast("Error: "+e.message);}};
+    }catch(e){box.innerHTML=`<div class="aiOut">Error: ${esc(e.message)}</div>`;}
+  });
+}
+const GEMINI_MIME={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",
+heic:"image/heic",heif:"image/heif",pdf:"application/pdf",mp4:"video/mp4",mpeg:"video/mpeg",
+mpg:"video/mpg",mov:"video/mov",avi:"video/avi",webm:"video/webm",wmv:"video/wmv",
+wav:"audio/wav",mp3:"audio/mp3",aac:"audio/aac",ogg:"audio/ogg",flac:"audio/flac"};
+async function aiRun(f,kind){
+  const prompts={
+    summary:`তুমি একজন সহায়ক। নিচে দেওয়া ফাইলটির ("${f.name}") বিষয়বস্তু পড়ে সহজ, পরিষ্কার বাংলায় সারসংক্ষেপ দাও। মূল বিষয়, গুরুত্বপূর্ণ তথ্য ও সিদ্ধান্তগুলো ছোট ছোট অনুচ্ছেদ বা পয়েন্টে সাজাও। শুধু সারসংক্ষেপটাই দাও।`,
+    translate:`নিচে দেওয়া ফাইলটির ("${f.name}") পুরো লেখাটি পড়ে সহজ, স্বাভাবিক বাংলায় অনুবাদ করো। মূল অর্থ ও গঠন ঠিক রাখো, কোনো অংশ বাদ দিও না। ছবি/PDF হলে ভেতরের লেখা পড়ে, ভিডিও/অডিও হলে কথা শুনে বাংলায় অনুবাদ/প্রতিলিপি করো। শুধু অনুবাদটাই দাও।`,
+    rename:`Suggest one clean, descriptive new file name for this file. Current file name: "${f.name}". File type: ${f.mime}. Keep it short (at most about 60 characters), meaningful and tidy. Reply with ONLY the file name, keeping the same extension. No quotes, no explanation.`
+  };
+  const parts=[{text:prompts[kind]}];
+  const blob=await downloadBlob(f);
+  const e=extOf(f.name);
+  if(f.mime.startsWith("text/")||["txt","md","csv","json","log","rtf"].includes(e)){
+    parts.push({text:(await blob.text()).slice(0,200000)});
+  }else if(GEMINI_MIME[e]||Object.values(GEMINI_MIME).includes(f.mime)){
+    const mime=GEMINI_MIME[e]||f.mime;
+    if(blob.size<=15*1048576){
+      const buf=new Uint8Array(await blob.arrayBuffer());
+      let bin="";for(let i=0;i<buf.length;i+=32768)
+        bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+      parts.push({inline_data:{mime_type:mime,data:btoa(bin)}});
+    }else if(blob.size<=200*1048576){
+      const uri=await geminiUpload(blob,f.name,mime);
+      parts.push({file_data:{mime_type:mime,file_uri:uri}});
+    }else throw new Error("ফাইলটা AI-এর জন্য বড় (সর্বোচ্চ 200 MB)");
+  }else if(["docx","xlsx","pptx","odt","ods","odp","epub"].includes(e)){
+    parts.push({text:"[Office/ebook ফাইল: "+f.name+" — browser-এ ভেতরের লেখা বের করা যায়নি, নাম ও ধরন থেকে বুঝে উত্তর দাও, আর সেটা স্পষ্ট করে বলো।]"});
+    if(kind!=="rename")parts[0]={text:prompts[kind]+"\n\nসতর্কতা: ফাইলের ভেতরের লেখা browser-এ বের করা যায়নি।"};
+  }else{
+    const buf=new Uint8Array(await blob.slice(0,1048576).arrayBuffer());
+    const strings=new TextDecoder("utf-8",{fatal:false}).decode(buf)
+      .match(/[\x20-\x7E\u0980-\u09FF]{4,}/g)?.slice(0,400).join("\n")||"";
+    parts.push({text:"[Binary/unknown ফাইল: "+f.name+", "+f.size+" bytes. ভেতর থেকে পাওয়া readable লেখা:\n"+strings.slice(0,60000)+"]"});
+  }
+  const models=[...new Set([S.geminiModel,"gemini-3.5-flash-lite","gemini-flash-lite-latest","gemini-flash-latest"]
+    .map(m=>m.trim().replace(/^models\//,"")).filter(Boolean))];
+  let lastErr=null;
+  for(const model of models){
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+
+      encodeURIComponent(model)+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":S.geminiKey},
+      body:JSON.stringify({contents:[{parts}]})});
+    const data=await r.json().catch(()=>null);
+    if(r.ok){
+      const text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+      if(text)return kind==="rename"?text.split("\n")[0].replace(/^["']|["']$/g,"").trim():text;
+      throw new Error("AI কোনো উত্তর দেয়নি");
+    }
+    lastErr=new Error(data?.error?.message||("Gemini HTTP "+r.status));
+    if(r.status!==404)throw lastErr;
+  }
+  throw lastErr||new Error("Gemini model পাওয়া যায়নি");
+}
+async function geminiUpload(blob,name,mime){
+  const start=await fetch("https://generativelanguage.googleapis.com/upload/v1beta/files",{
+    method:"POST",
+    headers:{"x-goog-api-key":S.geminiKey,"X-Goog-Upload-Protocol":"resumable",
+      "X-Goog-Upload-Command":"start","X-Goog-Upload-Header-Content-Length":String(blob.size),
+      "X-Goog-Upload-Header-Content-Type":mime,"Content-Type":"application/json"},
+    body:JSON.stringify({file:{display_name:name}})});
+  const uploadUrl=start.headers.get("x-goog-upload-url");
+  if(!start.ok||!uploadUrl)throw new Error("Gemini file upload শুরু হয়নি (HTTP "+start.status+")");
+  const up=await fetch(uploadUrl,{method:"POST",
+    headers:{"Content-Length":String(blob.size),"X-Goog-Upload-Offset":"0",
+      "X-Goog-Upload-Command":"upload, finalize"},body:blob});
+  const data=await up.json().catch(()=>null);
+  if(!up.ok||!data?.file?.uri)throw new Error("Gemini file upload ব্যর্থ (HTTP "+up.status+")");
+  let state=data.file.state;const fname=data.file.name;
+  for(let i=0;i<60&&state&&state!=="ACTIVE";i++){
+    if(state==="FAILED")throw new Error("Gemini ফাইলটা process করতে পারেনি");
+    await new Promise(r=>setTimeout(r,3000));
+    const poll=await fetch("https://generativelanguage.googleapis.com/v1beta/"+fname,
+      {headers:{"x-goog-api-key":S.geminiKey}});
+    const pd=await poll.json().catch(()=>null);
+    state=pd?.state;
+  }
+  return data.file.uri;
+}
+
+/* ---------- public link (share bot + browser server) ---------- */
+const shareKey=f=>(f.man?.id||("msg-"+f.msg.id))+"@"+String(curDialog()?.id||"");
+async function botApi(method,params){
+  const r=await fetch("https://api.telegram.org/bot"+S.botToken+"/"+method,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(params||{})});
+  const data=await r.json().catch(()=>null);
+  if(!data?.ok)throw new Error(data?.description||("Bot API HTTP "+r.status));
+  return data.result;
+}
+async function captureBotFileId(token,timeoutMs){
+  const deadline=Date.now()+(timeoutMs||90000);
+  while(Date.now()<deadline){
+    try{
+      const updates=await botApi("getUpdates",{timeout:0,allowed_updates:["message"]});
+      for(const u of updates){
+        const m=u.message;if(!m)continue;
+        const cap=m.caption||"";
+        if(cap==="TalhahDrive share:"+token){
+          const doc=m.document||m.video||m.audio||
+            (Array.isArray(m.photo)?m.photo[m.photo.length-1]:null);
+          if(doc?.file_id)return doc.file_id;
+        }
+      }
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,1500));
+  }
+  return null;
+}
+async function createPublicLink(f){
+  if(f.encrypted)throw new Error("Encrypted ফাইলের public link হবে না — app-এর মতোই");
+  if(!S.botToken||!S.botUsername)
+    throw new Error("আগে Settings-এ share bot-এর token বসাও (@BotFather থেকে /newbot করে)");
+  const records=shareRecords();const key=shareKey(f);
+  if(records[key]?.link)return records[key].link;
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+  const rnd=new Uint8Array(24);crypto.getRandomValues(rnd);
+  const token=[...rnd].map(b=>alphabet[b%alphabet.length]).join("");
+  const botEntity=await client.getEntity(S.botUsername);
+  const mime=f.mime||"application/octet-stream";
+  const chunked=f.size>19*1048576&&S.shareUrl&&S.shareSecret;
+  let botFileId=null,parts=[];
+  if(chunked){
+    toast("বড় ফাইল — part করে পাঠানো হচ্ছে, সময় লাগবে...");
+    const blob=await downloadBlob(f);
+    const PART=19*1048576;
+    for(let i=0,off=0;off<blob.size;i++,off+=PART){
+      const slice=blob.slice(off,Math.min(blob.size,off+PART));
+      const partFile=new File([slice],f.name+".part"+i,{type:"application/octet-stream"});
+      await client.sendFile(botEntity,{file:partFile,
+        caption:"TalhahDrive share:"+token+"#"+i,forceDocument:true});
+      const id=await captureBotFileId(token+"#"+i,180000);
+      if(!id)throw new Error("Share bot part "+(i+1)+" পায়নি — bot-এ Start দিয়ে আবার চেষ্টা করো");
+      parts.push({botFileId:id,sizeBytes:slice.size});
+    }
+    botFileId=parts[0]?.botFileId;
+  }else{
+    try{
+      await client.sendFile(botEntity,{file:f.msg.media,
+        caption:"TalhahDrive share:"+token,forceDocument:true});
+    }catch(e){
+      const blob=await downloadBlob(f);
+      const file=new File([blob],f.name,{type:mime});
+      await client.sendFile(botEntity,{file,
+        caption:"TalhahDrive share:"+token,forceDocument:true});
+    }
+    botFileId=await captureBotFileId(token,90000);
+  }
+  if(!botFileId)throw new Error("Share bot ফাইলটা পায়নি — Telegram-এ নিজের bot খুলে Start দাও, তারপর আবার চেষ্টা করো");
+  let link="https://t.me/"+S.botUsername+"?start="+token;
+  if(S.shareUrl&&S.shareSecret){
+    try{
+      const r=await fetch(S.shareUrl+"/api/shares",{method:"POST",
+        headers:{"Content-Type":"application/json","x-admin-secret":S.shareSecret},
+        body:JSON.stringify({token,botFileId,fileName:f.name,mimeType:mime,
+          sizeBytes:f.size,botToken:S.botToken,parts})});
+      const data=await r.json().catch(()=>null);
+      if(r.ok&&data?.link)link=data.link;
+      else toast("Browser link হয়নি, Telegram bot link দেওয়া হয়েছে");
+    }catch(e){toast("Browser server-এ পৌঁছানো যায়নি, Telegram bot link দেওয়া হয়েছে");}
+  }
+  records[key]={token,link,botFileId,fileName:f.name};
+  saveShareRecords(records);
+  startBotPolling();
+  return link;
+}
+async function revokePublicLink(f){
+  const records=shareRecords();const key=shareKey(f);const rec=records[key];
+  if(rec&&S.shareUrl&&S.shareSecret){
+    try{await fetch(S.shareUrl+"/api/shares/"+encodeURIComponent(rec.token),
+      {method:"DELETE",headers:{"x-admin-secret":S.shareSecret}});}catch(e){}
+  }
+  delete records[key];saveShareRecords(records);
+}
+function openShareDialog(f){
+  const rec=shareRecords()[shareKey(f)];
+  openModal(`<h2>🔗 Public link</h2>
+  <p class="sub">"${esc(f.name)}" — link পাওয়া মানুষ শুধু এই ফাইলটাই পাবে, কোনো channel-এ ঢুকতে পারবে না।</p>
+  ${rec?`<div class="linkBox"><input id="shareLinkInput" readonly value="${esc(rec.link)}">
+    <button class="btnPri" id="shareCopy">Copy</button></div>
+    <div class="row"><button class="btnDanger" id="shareRevoke">Link বন্ধ করো (revoke)</button>
+    <button class="btnSec" id="mCancel">ঠিক আছে</button></div>`
+  :`<p class="sub">${S.botToken?"":"⚠ আগে Settings-এ share bot token বসাতে হবে।"}
+    ${S.shareUrl?"Browser link হবে — Telegram ছাড়াই খুলবে।":"Browser server বসালে Telegram ছাড়াই খোলা link হবে; এখন bot link হবে।"}</p>
+    <div class="row"><button class="btnSec" id="mCancel">বাদ দাও</button>
+    <button class="btnPri" id="shareCreate">Link বানাও</button></div>`}`);
+  $("mCancel").onclick=closeModal;
+  const cp=$("shareCopy");
+  if(cp)cp.onclick=()=>{navigator.clipboard?.writeText(rec.link);
+    $("shareLinkInput").select();toast("Link copy হয়েছে");};
+  const rv=$("shareRevoke");
+  if(rv)rv.onclick=async()=>{await revokePublicLink(f);closeModal();toast("Link বন্ধ হয়ে গেছে");};
+  const cr=$("shareCreate");
+  if(cr)cr.onclick=async()=>{
+    cr.disabled=true;cr.textContent="বানানো হচ্ছে...";
+    try{await createPublicLink(f);openShareDialog(f);}
+    catch(e){toast("Error: "+e.message);cr.disabled=false;cr.textContent="Link বানাও";}
+  };
+}
+/* bot link-এর জবাব: page খোলা থাকলে bot poll করে ফাইল পাঠায় (app-এর মতো) */
+let botPolling=false;
+async function startBotPolling(){
+  if(botPolling||!S.botToken)return;
+  if(!Object.keys(shareRecords()).length)return;
+  botPolling=true;
+  let offset=Number(localStorage.getItem("td_bot_offset")||0);
+  while(botPolling&&S.botToken){
+    try{
+      const updates=await botApi("getUpdates",{offset,timeout:20,allowed_updates:["message"]});
+      for(const u of updates){
+        offset=Math.max(offset,u.update_id+1);
+        localStorage.setItem("td_bot_offset",String(offset));
+        const m=u.message;if(!m?.text)continue;
+        const text=m.text.trim();
+        if(!text.startsWith("/start"))continue;
+        const token=text.slice(6).trim();
+        const rec=Object.values(shareRecords()).find(r=>r.token===token);
+        if(rec)await botApi("sendDocument",{chat_id:m.chat.id,document:rec.botFileId,caption:rec.fileName});
+        else await botApi("sendMessage",{chat_id:m.chat.id,
+          text:token?"This link is no longer available.":
+            "This bot shares single files through private links. Open a share link you were given to receive its file."});
+      }
+    }catch(e){await new Promise(r=>setTimeout(r,8000));}
+  }
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const files=dedupeParts(allFiles()).filter(f=>!f.trashed);
+  const total=files.reduce((a,f)=>a+f.size,0);
+  const records=shareRecords();
+  $("settingsPane").innerHTML=`<h2 style="margin-bottom:16px">Settings</h2>
+  <div class="card"><h3>✨ AI (Gemini)</h3>
+  <p class="sub">তোমার নিজের Gemini API key — শুধু এই browser-এ থাকে, কোথাও পাঠানো হয় না (শুধু Google-এ, AI চালাতে)।</p>
+  <input id="setGeminiKey" type="password" placeholder="Gemini API key" value="${esc(S.geminiKey)}">
+  <input id="setGeminiModel" placeholder="Model (gemini-3.5-flash-lite)" value="${esc(S.geminiModel)}">
+  <button class="bigBtn" id="saveGemini">AI settings save করো</button></div>
+
+  <div class="card"><h3>🤖 Share bot</h3>
+  <p class="sub">Public link তোমার নিজের Telegram bot দিয়ে যাবে — link পাওয়া মানুষ শুধু ওই ফাইলটাই পাবে।
+  @BotFather-এ /newbot করে token এখানে বসাও। Token শুধু এই browser-এ থাকে।</p>
+  <p class="sub" id="botStatus">${S.botUsername?"Share bot: @"+esc(S.botUsername):"এখনো bot বসানো হয়নি"}</p>
+  <input id="setBotToken" type="password" placeholder="Bot token" value="${esc(S.botToken)}">
+  <button class="bigBtn" id="saveBot">Bot token save ও যাচাই করো</button></div>
+
+  <div class="card"><h3>🌐 Browser link server</h3>
+  <p class="sub">বসালে public link browser-এই খুলবে, Telegram লাগবে না। বড় ফাইলও part হয়ে যাবে (20 MB সীমা নেই)।</p>
+  <input id="setShareUrl" placeholder="Share server URL (https://…workers.dev)" value="${esc(S.shareUrl)}">
+  <input id="setShareSecret" type="password" placeholder="Admin secret" value="${esc(S.shareSecret)}">
+  <button class="bigBtn" id="saveShareServer">Server save করো</button></div>
+
+  <div class="card"><h3>🔗 আমার public link (${Object.keys(records).length}টা)</h3>
+  ${Object.keys(records).length?Object.entries(records).map(([k,r])=>`
+    <div class="kv"><span style="word-break:break-all">${esc(r.fileName)}<br>
+    <a href="${esc(r.link)}" target="_blank" rel="noopener" style="font-size:12px">${esc(r.link)}</a></span>
+    <button class="toolBtn" data-revoke="${esc(k)}">বন্ধ করো</button></div>`).join("")
+    :'<p class="sub">এখনো কোনো public link বানানো হয়নি। ফাইলের ⋮ menu থেকে বানাও।</p>'}</div>
+
+  <div class="card"><h3>💾 Storage</h3>
+  <div class="kv"><span>Channel</span><b>${esc(curDialog()?.title||"")}</b></div>
+  <div class="kv"><span>ফাইল</span><b>${files.length}টা</b></div>
+  <div class="kv"><span>মোট জায়গা</span><b>${fmtSize(total)}</b></div>
+  <div class="kv"><span>Folder</span><b>${folders.filter(f=>!f.tr).length}টা</b></div>
+  ${folderStateEncrypted?'<p class="sub">🔒 Folder তথ্য encrypted — folder বদল app থেকে করতে হবে।</p>':""}
+  <p class="sub">Encrypted (🔒) ফাইল web-এ খুলবে না — passphrase দিয়ে app-এ খুলতে হবে।</p></div>
+
+  <div class="card"><h3>🎨 দেখতে কেমন</h3>
+  <div class="row" style="display:flex;gap:9px">
+    <button class="toolBtn" id="darkBtn">${document.body.classList.contains("dark")?"☀ Light mode":"🌙 Dark mode"}</button>
+    <button class="toolBtn" id="gridBtn">${gridMode?"☰ List view":"▦ Grid view"}</button>
+  </div></div>
+
+  <div class="card"><h3>👤 Account</h3>
+  <p class="sub">Login শুধু এই browser-এ আছে। Logout করলে session মুছে যাবে।</p>
+  <button class="bigBtn" id="setLogout" style="background:var(--red)">Logout</button></div>
+
+  <div class="card"><h3>Talhah Drive Web</h3>
+  <p class="sub">App-এর সব feature browser-এ: folder, gallery, প্রিয়, লুকানো, archive, duplicate,
+  trash, public link, AI সারসংক্ষেপ/অনুবাদ/নাম, note, multi-select, sort, version history।
+  Auto-backup, fingerprint lock আর encrypted ফাইল খোলা শুধু app-এ হবে।</p></div>`;
+
+  $("saveGemini").onclick=()=>{
+    localStorage.setItem("td_gemini_key",$("setGeminiKey").value.trim());
+    localStorage.setItem("td_gemini_model",$("setGeminiModel").value.trim()||"gemini-3.5-flash-lite");
+    toast("AI settings save হয়েছে");};
+  $("saveBot").onclick=async()=>{
+    const token=$("setBotToken").value.trim();
+    localStorage.setItem("td_bot_token",token);
+    if(!token){localStorage.removeItem("td_bot_username");renderSettings();return;}
+    try{
+      const me=await botApi("getMe",{});
+      localStorage.setItem("td_bot_username",me.username||"");
+      toast("Share bot বসেছে: @"+me.username);renderSettings();startBotPolling();
+    }catch(e){toast("Bot token ঠিক নেই: "+e.message);}
+  };
+  $("saveShareServer").onclick=()=>{
+    localStorage.setItem("td_share_url",$("setShareUrl").value.trim().replace(/\/+$/,""));
+    localStorage.setItem("td_share_secret",$("setShareSecret").value.trim());
+    toast("Browser link server save হয়েছে");};
+  $("settingsPane").querySelectorAll("[data-revoke]").forEach(b=>b.onclick=async()=>{
+    const recs=shareRecords();const rec=recs[b.dataset.revoke];
+    if(rec&&S.shareUrl&&S.shareSecret){
+      try{await fetch(S.shareUrl+"/api/shares/"+encodeURIComponent(rec.token),
+        {method:"DELETE",headers:{"x-admin-secret":S.shareSecret}});}catch(e){}
+    }
+    delete recs[b.dataset.revoke];saveShareRecords(recs);
+    toast("Link বন্ধ হয়ে গেছে");renderSettings();});
+  $("darkBtn").onclick=()=>{
+    document.body.classList.toggle("dark");
+    localStorage.setItem("td_dark",document.body.classList.contains("dark")?"1":"0");
+    renderSettings();};
+  $("gridBtn").onclick=()=>$("viewBtn").click();
+  $("setLogout").onclick=()=>$("logoutBtn").click();
 }
 buildNav();
 </script></body></html>
