@@ -35,7 +35,7 @@ button.ghost{background:#e3ecf5;color:#0b4f8c}button:disabled{opacity:.5}
 <p class="meta" id="count"></p><div id="files"></div>
 <button id="moreBtn" class="ghost" style="display:none">আরো ফাইল দেখাও</button></div>
 <script type="module">
-import { TelegramClient, Api, sessions } from "https://esm.sh/telegram@2.26.22";
+import { TelegramClient, Api, sessions } from "./gramjs.js";
 const StringSession = sessions.StringSession;
 function normPhone(p){p=String(p||"").replace(/[\s()-]/g,"");
 if(p.startsWith("+"))return p; if(p.startsWith("880"))return "+"+p;
@@ -51,7 +51,7 @@ async function connect(){const{apiId,apiHash}=creds();if(!apiId||!apiHash)throw 
 localStorage.setItem("td_api_id",apiId);localStorage.setItem("td_api_hash",apiHash);
 localStorage.setItem("td_phone",normPhone($("phone").value));
 const session=new StringSession(localStorage.getItem("td_session")||"");
-client=new TelegramClient(session,apiId,apiHash,{connectionRetries:5});await client.connect();}
+client=new TelegramClient(session,apiId,apiHash,{connectionRetries:5,useWSS:true,deviceModel:"Talhah Drive Web",systemVersion:"1.0",appVersion:"1.0",langCode:"en",systemLangCode:"en"});await client.connect();}
 $("loginBtn").onclick=async()=>{try{$("loginBtn").disabled=true;await connect();
 if(await client.isUserAuthorized()){log("আগের session দিয়ে login হয়ে গেছে।");return afterLogin();}
 const res=await client.sendCode(creds(),normPhone($("phone").value));phoneCodeHash=res.phoneCodeHash;
