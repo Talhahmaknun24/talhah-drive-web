@@ -35,13 +35,27 @@ button.ghost{background:#e3ecf5;color:#0b4f8c}button:disabled{opacity:.5}
 <p class="meta" id="count"></p><div id="files"></div>
 <button id="moreBtn" class="ghost" style="display:none">আরো ফাইল দেখাও</button></div>
 <script>
+if (typeof globalThis.process === "undefined") {
+  globalThis.process = {
+    env: {}, browser: true, version: "v20.0.0", versions: { node: "20.0.0" },
+    platform: "browser", pid: 1, argv: [], title: "browser",
+    nextTick: function (cb) { var a = Array.prototype.slice.call(arguments, 1); queueMicrotask(function () { cb.apply(null, a); }); },
+    cwd: function () { return "/"; }, chdir: function () {},
+    on: function () { return this; }, once: function () { return this; },
+    off: function () { return this; }, emit: function () { return false; },
+    emitWarning: function () {},
+    stdout: { write: function () { return true; } },
+    stderr: { write: function () { return true; } },
+    stdin: { on: function () {} }
+  };
+}
 window.addEventListener("error",e=>{var l=document.getElementById("log");if(l)l.textContent+="Error: "+(e.message||e.error)+"\n";});
 window.addEventListener("unhandledrejection",e=>{var l=document.getElementById("log");if(l)l.textContent+="Error: "+((e.reason&&e.reason.message)||e.reason)+"\n";});
 document.getElementById("loginBtn").addEventListener("click",function(){
 var l=document.getElementById("log");l.textContent+="Telegram-এ connect হচ্ছে, অপেক্ষা করো...\n";});
 </script>
 <script type="module">
-import { TelegramClient, Api, sessions } from "./gramjs.js?v=3";
+import { TelegramClient, Api, sessions } from "./gramjs.js?v=4";
 const StringSession = sessions.StringSession;
 function normPhone(p){p=String(p||"").replace(/[\s()-]/g,"");
 if(p.startsWith("+"))return p; if(p.startsWith("880"))return "+"+p;

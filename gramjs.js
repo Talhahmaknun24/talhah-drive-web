@@ -1,3 +1,19 @@
+// Talhah Drive Web: process shim MUST run before the GramJS bundle body,
+// which references bare `process` at module-evaluation time.
+if (typeof globalThis.process === "undefined") {
+  globalThis.process = {
+    env: {}, browser: true, version: "v20.0.0", versions: { node: "20.0.0" },
+    platform: "browser", pid: 1, argv: [], title: "browser",
+    nextTick: function (cb) { var a = Array.prototype.slice.call(arguments, 1); queueMicrotask(function () { cb.apply(null, a); }); },
+    cwd: function () { return "/"; }, chdir: function () {},
+    on: function () { return this; }, once: function () { return this; },
+    off: function () { return this; }, emit: function () { return false; },
+    emitWarning: function () {},
+    stdout: { write: function () { return true; } },
+    stderr: { write: function () { return true; } },
+    stdin: { on: function () {} }
+  };
+}
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
