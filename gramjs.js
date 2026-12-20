@@ -1,3 +1,6 @@
+// Talhah Drive Web: Node globals MUST exist before the GramJS bundle body,
+// which references bare `Buffer`, `process` and `global` at module-evaluation time.
+if (typeof globalThis.global === "undefined") { globalThis.global = globalThis; }
 // Talhah Drive Web: process shim MUST run before the GramJS bundle body,
 // which references bare `process` at module-evaluation time.
 if (typeof globalThis.process === "undefined") {
@@ -1840,6 +1843,7 @@ var require_buffer = __commonJS({
 });
 
 // node_modules/process/browser.js
+globalThis.Buffer = require_buffer().Buffer;
 var require_browser = __commonJS({
   "node_modules/process/browser.js"(exports, module) {
     var process3 = module.exports = {};
