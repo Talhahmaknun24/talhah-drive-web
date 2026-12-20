@@ -35,8 +35,11 @@ button.ghost{background:#e3ecf5;color:#0b4f8c}button:disabled{opacity:.5}
 <p class="meta" id="count"></p><div id="files"></div>
 <button id="moreBtn" class="ghost" style="display:none">আরো ফাইল দেখাও</button></div>
 <script type="module">
-import { TelegramClient, Api } from "https://esm.sh/telegram@2.26.22";
-import { StringSession } from "https://esm.sh/telegram@2.26.22/sessions";
+import { TelegramClient, Api, sessions } from "https://esm.sh/telegram@2.26.22";
+const StringSession = sessions.StringSession;
+function normPhone(p){p=String(p||"").replace(/[\s()-]/g,"");
+if(p.startsWith("+"))return p; if(p.startsWith("880"))return "+"+p;
+if(p.startsWith("01"))return "+88"+p; if(p.startsWith("1"))return "+880"+p; return p;}
 const $=id=>document.getElementById(id);
 const log=m=>{$("log").textContent+=m+"\n";};
 let client=null,phoneCodeHash=null,dialogs=[],currentMsgs=[],offsetId=0;
@@ -46,16 +49,16 @@ $("phone").value=localStorage.getItem("td_phone")||"";
 function creds(){return{apiId:parseInt($("apiId").value.trim(),10),apiHash:$("apiHash").value.trim()};}
 async function connect(){const{apiId,apiHash}=creds();if(!apiId||!apiHash)throw new Error("api_id আর api_hash দাও");
 localStorage.setItem("td_api_id",apiId);localStorage.setItem("td_api_hash",apiHash);
-localStorage.setItem("td_phone",$("phone").value.trim());
+localStorage.setItem("td_phone",normPhone($("phone").value));
 const session=new StringSession(localStorage.getItem("td_session")||"");
 client=new TelegramClient(session,apiId,apiHash,{connectionRetries:5});await client.connect();}
 $("loginBtn").onclick=async()=>{try{$("loginBtn").disabled=true;await connect();
 if(await client.isUserAuthorized()){log("আগের session দিয়ে login হয়ে গেছে।");return afterLogin();}
-const res=await client.sendCode(creds(),$("phone").value.trim());phoneCodeHash=res.phoneCodeHash;
+const res=await client.sendCode(creds(),normPhone($("phone").value));phoneCodeHash=res.phoneCodeHash;
 $("codeBox").style.display="block";log("Code পাঠানো হয়েছে, Telegram দেখো।");}
 catch(e){log("Error: "+e.message);}$("loginBtn").disabled=false;};
 $("verifyBtn").onclick=async()=>{try{try{await client.invoke(new Api.auth.SignIn(
-{phoneNumber:$("phone").value.trim(),phoneCodeHash,phoneCode:$("code").value.trim()}));}
+{phoneNumber:normPhone($("phone").value),phoneCodeHash,phoneCode:$("code").value.trim()}));}
 catch(e){if(String(e.message).includes("SESSION_PASSWORD_NEEDED")){
 await client.signInWithPassword(creds(),{password:async()=>$("password").value,onError:err=>{throw err;}});}
 else throw e;}
