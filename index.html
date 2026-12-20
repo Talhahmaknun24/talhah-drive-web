@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talhah Drive — Web</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#eaf1f8;color:#0a2540;margin:0;padding:20px}
+.card{background:#fff;border-radius:16px;padding:20px;max-width:820px;margin:16px auto;box-shadow:0 4px 24px rgba(10,37,64,.12)}
+h1{margin:0 0 4px}.sub{color:#456}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #bcd;border-radius:10px}
+button{background:#0b4f8c;color:#fff;border:0;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:600;margin:4px 4px 4px 0}
+button.ghost{background:#e3ecf5;color:#0b4f8c}button:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e3ecf5}
+.row span{word-break:break-all}.meta{color:#678;font-size:13px}
+.warn{background:#fff7e0;border:1px solid #e6c860;border-radius:12px;padding:12px;margin:10px 0}
+#log{white-space:pre-wrap;font-size:13px;color:#345}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar select,.bar input{flex:1;min-width:180px;width:auto}
+</style></head><body>
+<div class="card"><h1>Talhah Drive — Web</h1>
+<p class="sub">Browser থেকেই তোমার drive: ফাইল দেখা, download, upload। Folder সাজানো আর public link app-এ হবে।</p>
+<div class="warn">তোমার api_id / api_hash আর login শুধু এই browser-এই থাকে, কোনো server-এ যায় না। Login code কাউকে দিও না।</div>
+<div id="loginBox">
+<input id="apiId" placeholder="api_id (my.telegram.org থেকে)" inputmode="numeric">
+<input id="apiHash" placeholder="api_hash" type="password">
+<input id="phone" placeholder="Phone number (+880...)">
+<button id="loginBtn">Login code পাঠাও</button>
+<div id="codeBox" style="display:none">
+<input id="code" placeholder="Telegram-এ আসা code" inputmode="numeric">
+<input id="password" placeholder="2FA password (থাকলে)" type="password">
+<button id="verifyBtn">Verify ও login</button></div></div>
+<button id="logoutBtn" class="ghost" style="display:none">Logout (session মুছে ফেলো)</button>
+<p id="log"></p></div>
+<div class="card" id="driveCard" style="display:none"><h2>তোমার ফাইল</h2>
+<div class="bar"><select id="channelSel"></select><button id="loadBtn">ফাইল দেখাও</button></div>
+<input id="search" placeholder="ফাইলের নাম দিয়ে খুঁজো...">
+<div class="bar"><input type="file" id="uploadFile" multiple><button id="uploadBtn">Upload করো</button></div>
+<p class="meta" id="count"></p><div id="files"></div>
+<button id="moreBtn" class="ghost" style="display:none">আরো ফাইল দেখাও</button></div>
+<script type="module">
+import { TelegramClient, Api } from "https://esm.sh/telegram@2.26.22";
+import { StringSession } from "https://esm.sh/telegram@2.26.22/sessions";
+const $=id=>document.getElementById(id);
+const log=m=>{$("log").textContent+=m+"\n";};
+let client=null,phoneCodeHash=null,dialogs=[],currentMsgs=[],offsetId=0;
+$("apiId").value=localStorage.getItem("td_api_id")||"";
+$("apiHash").value=localStorage.getItem("td_api_hash")||"";
+$("phone").value=localStorage.getItem("td_phone")||"";
+function creds(){return{apiId:parseInt($("apiId").value.trim(),10),apiHash:$("apiHash").value.trim()};}
+async function connect(){const{apiId,apiHash}=creds();if(!apiId||!apiHash)throw new Error("api_id আর api_hash দাও");
+localStorage.setItem("td_api_id",apiId);localStorage.setItem("td_api_hash",apiHash);
+localStorage.setItem("td_phone",$("phone").value.trim());
+const session=new StringSession(localStorage.getItem("td_session")||"");
+client=new TelegramClient(session,apiId,apiHash,{connectionRetries:5});await client.connect();}
+$("loginBtn").onclick=async()=>{try{$("loginBtn").disabled=true;await connect();
+if(await client.isUserAuthorized()){log("আগের session দিয়ে login হয়ে গেছে।");return afterLogin();}
+const res=await client.sendCode(creds(),$("phone").value.trim());phoneCodeHash=res.phoneCodeHash;
+$("codeBox").style.display="block";log("Code পাঠানো হয়েছে, Telegram দেখো।");}
+catch(e){log("Error: "+e.message);}$("loginBtn").disabled=false;};
+$("verifyBtn").onclick=async()=>{try{try{await client.invoke(new Api.auth.SignIn(
+{phoneNumber:$("phone").value.trim(),phoneCodeHash,phoneCode:$("code").value.trim()}));}
+catch(e){if(String(e.message).includes("SESSION_PASSWORD_NEEDED")){
+await client.signInWithPassword(creds(),{password:async()=>$("password").value,onError:err=>{throw err;}});}
+else throw e;}
+localStorage.setItem("td_session",client.session.save());log("Login সফল।");afterLogin();}
+catch(e){log("Error: "+e.message);}};
+$("logoutBtn").onclick=async()=>{try{await client.invoke(new Api.auth.LogOut());}catch(e){}
+localStorage.removeItem("td_session");location.reload();};
+async function afterLogin(){localStorage.setItem("td_session",client.session.save());
+$("loginBox").style.display="none";$("logoutBtn").style.display="inline-block";
+dialogs=await client.getDialogs({limit:200});const sel=$("channelSel");sel.innerHTML="";
+dialogs.filter(d=>d.isChannel).forEach(d=>{const o=document.createElement("option");
+o.value=dialogs.indexOf(d);o.textContent=d.title||d.name||"Channel";sel.appendChild(o);});
+$("driveCard").style.display="block";
+log("Channel পাওয়া গেছে: "+sel.options.length+"টা। Drive channel-টা বেছে ফাইল দেখাও।");}
+function fmtSize(n){if(!n)return"";n=Number(n);
+if(n>1073741824)return(n/1073741824).toFixed(2)+" GB";
+if(n>1048576)return(n/1048576).toFixed(1)+" MB";return Math.max(1,Math.round(n/1024))+" KB";}
+function render(){const q=$("search").value.trim().toLowerCase();const box=$("files");box.innerHTML="";let count=0;
+for(const msg of currentMsgs){if(!msg.media)continue;
+const name=msg.file?.name||(msg.message||"file-"+msg.id).slice(0,80);
+if(q&&!name.toLowerCase().includes(q))continue;
+const row=document.createElement("div");row.className="row";
+const span=document.createElement("span");span.textContent=name;
+const meta=document.createElement("div");meta.className="meta";
+meta.textContent=fmtSize(msg.file?.size)+(msg.date?" • "+new Date(msg.date*1000).toLocaleDateString():"");
+span.appendChild(meta);row.appendChild(span);
+const btn=document.createElement("button");btn.textContent="Download";
+btn.onclick=async()=>{btn.disabled=true;btn.textContent="নামছে...";
+try{const buf=await client.downloadMedia(msg,{progressCallback:(done,total)=>{
+if(total)btn.textContent=Math.round(Number(done)/Number(total)*100)+"%";}});
+const url=URL.createObjectURL(new Blob([buf]));const a=document.createElement("a");
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);}
+catch(e){alert("Error: "+e.message);}btn.disabled=false;btn.textContent="Download";};
+row.appendChild(btn);box.appendChild(row);count++;}
+$("count").textContent=count+"টা ফাইল";if(!count)box.textContent="ফাইল পাওয়া যায়নি।";}
+async function loadFiles(more){const dialog=dialogs[parseInt($("channelSel").value,10)];if(!dialog)return;
+$("loadBtn").disabled=true;
+try{const msgs=await client.getMessages(dialog.entity,{limit:200,offsetId:more?offsetId:0});
+if(!more)currentMsgs=[];currentMsgs=currentMsgs.concat(msgs);
+if(msgs.length)offsetId=msgs[msgs.length-1].id;
+$("moreBtn").style.display=msgs.length>=200?"inline-block":"none";render();}
+catch(e){log("Error: "+e.message);}$("loadBtn").disabled=false;}
+$("loadBtn").onclick=()=>loadFiles(false);
+$("moreBtn").onclick=()=>loadFiles(true);
+$("search").oninput=render;
+$("uploadBtn").onclick=async()=>{const dialog=dialogs[parseInt($("channelSel").value,10)];
+const files=$("uploadFile").files;
+if(!dialog||!files.length){alert("আগে channel বেছে ফাইল নাও");return;}
+$("uploadBtn").disabled=true;
+for(const f of files){try{log("Upload হচ্ছে: "+f.name);
+await client.sendFile(dialog.entity,{file:f,caption:f.name,forceDocument:true,
+progressCallback:p=>{$("uploadBtn").textContent=Math.round(p*100)+"%";}});
+log("হয়ে গেছে: "+f.name);}catch(e){log("Error ("+f.name+"): "+e.message);}}
+$("uploadBtn").disabled=false;$("uploadBtn").textContent="Upload করো";loadFiles(false);};
+</script></body></html>
