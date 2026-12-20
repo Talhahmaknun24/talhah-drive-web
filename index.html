@@ -1,39 +1,154 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talhah Drive — Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talhah Drive</title>
+<meta name="theme-color" content="#2397FB">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#eaf1f8;color:#0a2540;margin:0;padding:20px}
-.card{background:#fff;border-radius:16px;padding:20px;max-width:820px;margin:16px auto;box-shadow:0 4px 24px rgba(10,37,64,.12)}
-h1{margin:0 0 4px}.sub{color:#456}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #bcd;border-radius:10px}
-button{background:#0b4f8c;color:#fff;border:0;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:600;margin:4px 4px 4px 0}
-button.ghost{background:#e3ecf5;color:#0b4f8c}button:disabled{opacity:.5}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e3ecf5}
-.row span{word-break:break-all}.meta{color:#678;font-size:13px}
-.warn{background:#fff7e0;border:1px solid #e6c860;border-radius:12px;padding:12px;margin:10px 0}
-#log{white-space:pre-wrap;font-size:13px;color:#345}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bar select,.bar input{flex:1;min-width:180px;width:auto}
+:root{--blue:#2397fb;--blue2:#0b6fc4;--ink:#0a2540;--mut:#5b7186;--bg:#eef4fa;--card:#fff;--line:#dbe7f2;--red:#e53935;--green:#43a047}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit}
+.ic{width:22px;height:22px;flex:none}
+/* ---------- login ---------- */
+#loginView{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#2397fb,#0b4f8c)}
+.loginCard{background:#fff;border-radius:24px;padding:32px 26px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 10px 24px rgba(35,151,251,.45)}
+.loginCard h1{text-align:center;font-size:26px}
+.loginCard .sub{text-align:center;color:var(--mut);margin:6px 0 18px;font-size:14px}
+.loginCard input{width:100%;padding:13px 14px;margin:6px 0;border:1.5px solid var(--line);border-radius:14px;background:#f7fbff}
+.loginCard input:focus{outline:2px solid var(--blue);border-color:transparent}
+.bigBtn{width:100%;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-weight:700;padding:14px;border-radius:999px;margin-top:10px;font-size:16px}
+.bigBtn:disabled{opacity:.55}
+.warn{background:#fff7e0;border:1px solid #e6c860;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px}
+#log{white-space:pre-wrap;font-size:13px;color:#345;margin-top:12px}
+/* ---------- app shell ---------- */
+#appView{display:none;min-height:100dvh}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#2397fb,#0b6fc4);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 12px rgba(11,111,196,.35)}
+header .logo{width:38px;height:38px;border-radius:11px;font-size:21px;margin:0;background:rgba(255,255,255,.22);box-shadow:none}
+header h1{font-size:18px;white-space:nowrap}
+#channelSel{max-width:170px;padding:7px 9px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px}
+#search{flex:1;min-width:60px;padding:9px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.92)}
+.hBtn{color:#fff;padding:8px;border-radius:50%;display:flex}
+.hBtn:hover{background:rgba(255,255,255,.2)}
+#layout{display:flex;align-items:flex-start}
+nav#side{width:210px;flex:none;padding:16px 10px;position:sticky;top:58px}
+nav#side button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:999px;font-weight:600;color:#33506b;text-align:left}
+nav#side button.on{background:#d6ebfd;color:var(--blue2)}
+nav#side button:hover{background:#e3f0fc}
+main{flex:1;min-width:0;padding:16px 18px 110px}
+#crumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}
+#crumbs button{font-weight:700;color:var(--blue2);padding:5px 8px;border-radius:8px}
+#crumbs button:hover{background:#e3f0fc}
+#crumbs .sep{color:var(--mut)}
+#count{color:var(--mut);font-size:13px;margin-bottom:14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#grid.list{grid-template-columns:1fr;gap:0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px 12px;text-align:center;position:relative;transition:.15s}
+.item:hover{box-shadow:0 8px 22px rgba(10,37,64,.13);transform:translateY(-2px)}
+.item .thumb{height:74px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.item .thumb svg{width:62px;height:62px}
+.item .thumb img{max-width:100%;max-height:74px;border-radius:10px;object-fit:cover}
+.item .name{font-size:13.5px;font-weight:600;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.item .meta{color:var(--mut);font-size:12px;margin-top:3px}
+.item .fav{position:absolute;top:8px;left:10px;color:#f5a623;font-size:16px}
+.item .menuBtn{position:absolute;top:4px;right:4px;padding:7px;border-radius:50%;color:var(--mut);font-size:18px;line-height:1}
+.item .menuBtn:hover{background:#eef4fa}
+#grid.list .item{display:flex;align-items:center;gap:14px;text-align:left;border-radius:0;border-width:0 0 1px;padding:10px 8px}
+#grid.list .item:hover{transform:none;box-shadow:none;background:#f4f9fe}
+#grid.list .thumb{height:44px;width:44px;margin:0}
+#grid.list .thumb svg{width:40px;height:40px}
+#grid.list .name{min-height:0;-webkit-line-clamp:1;flex:1}
+#grid.list .fav{position:static}
+.empty{text-align:center;color:var(--mut);padding:60px 20px;font-size:15px}
+.empty .big{font-size:52px;margin-bottom:10px}
+#fab{position:fixed;right:22px;bottom:92px;z-index:40;background:linear-gradient(145deg,#2397fb,#0b6fc4);color:#fff;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 12px 28px rgba(35,151,251,.5);display:flex;gap:8px;align-items:center}
+#moreBtn{display:block;margin:22px auto;background:#fff;border:1.5px solid var(--line);padding:11px 26px;border-radius:999px;font-weight:700;color:var(--blue2)}
+/* bottom nav (mobile) */
+#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 0;border-radius:12px}
+#bottomNav button.on{color:var(--blue2);background:#e3f0fc}
+/* transfers */
+#transfers{display:none}
+.tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.tr .tName{font-weight:600;font-size:14px;word-break:break-all}
+.tr .tMeta{color:var(--mut);font-size:12.5px;margin:3px 0 8px}
+.barWrap{background:#e3ecf5;border-radius:999px;height:9px;overflow:hidden}
+.barFill{background:linear-gradient(90deg,#2397fb,#0b6fc4);height:100%;width:0;transition:width .25s;border-radius:999px}
+.barFill.done{background:var(--green)}
+/* menu / modal */
+#menu{position:fixed;z-index:80;background:#fff;border-radius:16px;box-shadow:0 16px 44px rgba(10,37,64,.28);padding:6px;min-width:210px;display:none}
+#menu button{display:flex;gap:11px;align-items:center;width:100%;padding:11px 13px;border-radius:11px;font-size:14.5px;text-align:left}
+#menu button:hover{background:#eef4fa}
+#menu button.danger{color:var(--red)}
+#overlay{position:fixed;inset:0;background:rgba(4,24,43,.88);z-index:90;display:none;flex-direction:column}
+#ovHead{display:flex;align-items:center;gap:10px;color:#fff;padding:12px 16px}
+#ovName{flex:1;font-weight:600;word-break:break-all;font-size:14.5px}
+#ovBody{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+#ovBody img,#ovBody video{max-width:100%;max-height:100%;border-radius:10px}
+#ovBody iframe{width:min(920px,100%);height:100%;border:0;border-radius:10px;background:#fff}
+#ovBody audio{width:min(520px,92%)}
+#ovMsg{color:#cfe5f7;text-align:center;padding:20px}
+.ovBtn{background:rgba(255,255,255,.16);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0a2540;color:#fff;padding:12px 20px;border-radius:999px;z-index:99;display:none;font-size:14px;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#dropHint{position:fixed;inset:14px;border:3px dashed var(--blue);border-radius:24px;background:rgba(227,240,252,.92);z-index:95;display:none;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--blue2);pointer-events:none}
+@media(max-width:760px){
+  nav#side{display:none}
+  #bottomNav{display:flex}
+  header h1{display:none}
+  #channelSel{max-width:118px}
+  main{padding:14px 12px 130px}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+  #fab{bottom:96px;right:16px;padding:14px 18px}
+}
 </style></head><body>
-<div class="card"><h1>Talhah Drive — Web</h1>
-<p class="sub">Browser থেকেই তোমার drive: ফাইল দেখা, download, upload। Folder সাজানো আর public link app-এ হবে।</p>
-<div class="warn">তোমার api_id / api_hash আর login শুধু এই browser-এই থাকে, কোনো server-এ যায় না। Login code কাউকে দিও না।</div>
+
+<div id="loginView"><div class="loginCard">
+<div class="logo">T</div><h1>Talhah Drive</h1>
+<p class="sub">তোমার নিজের cloud — browser থেকেই, app-এর মতোই।</p>
 <div id="loginBox">
 <input id="apiId" placeholder="api_id (my.telegram.org থেকে)" inputmode="numeric">
 <input id="apiHash" placeholder="api_hash" type="password">
 <input id="phone" placeholder="Phone number (+880...)">
-<button id="loginBtn">Login code পাঠাও</button>
+<button id="loginBtn" class="bigBtn">Login code পাঠাও</button>
 <div id="codeBox" style="display:none">
 <input id="code" placeholder="Telegram-এ আসা code" inputmode="numeric">
 <input id="password" placeholder="2FA password (থাকলে)" type="password">
-<button id="verifyBtn">Verify ও login</button></div></div>
-<button id="logoutBtn" class="ghost" style="display:none">Logout (session মুছে ফেলো)</button>
-<p id="log"></p></div>
-<div class="card" id="driveCard" style="display:none"><h2>তোমার ফাইল</h2>
-<div class="bar"><select id="channelSel"></select><button id="loadBtn">ফাইল দেখাও</button></div>
-<input id="search" placeholder="ফাইলের নাম দিয়ে খুঁজো...">
-<div class="bar"><input type="file" id="uploadFile" multiple><button id="uploadBtn">Upload করো</button></div>
-<p class="meta" id="count"></p><div id="files"></div>
-<button id="moreBtn" class="ghost" style="display:none">আরো ফাইল দেখাও</button></div>
+<button id="verifyBtn" class="bigBtn">Verify ও login</button></div></div>
+<div class="warn">তোমার api_id / api_hash আর login শুধু এই browser-এই থাকে, কোনো server-এ যায় না। Login code কাউকে দিও না।</div>
+<p id="log"></p></div></div>
+
+<div id="appView">
+<header>
+<div class="logo">T</div><h1>Talhah Drive</h1>
+<select id="channelSel" title="Drive channel"></select>
+<input id="search" placeholder="ফাইল খুঁজো...">
+<button class="hBtn" id="viewBtn" title="Grid / List"></button>
+<button class="hBtn" id="refreshBtn" title="Refresh"></button>
+<button class="hBtn" id="logoutBtn" title="Logout"></button>
+</header>
+<div id="layout">
+<nav id="side"></nav>
+<main>
+<div id="filesPane">
+<div id="crumbs"></div><p id="count"></p>
+<div id="grid"></div>
+<button id="moreBtn" style="display:none">আরো ফাইল দেখাও</button>
+</div>
+<div id="transfers"><h2 style="margin-bottom:14px">Transfers</h2><div id="trList"></div></div>
+</main></div>
+<button id="fab">⬆ Upload</button>
+<input type="file" id="uploadFile" multiple style="display:none">
+<nav id="bottomNav"></nav>
+</div>
+
+<div id="menu"></div>
+<div id="overlay"><div id="ovHead"><span id="ovName"></span>
+<button class="ovBtn" id="ovDownload">Download</button>
+<button class="ovBtn" id="ovClose">✕ বন্ধ</button></div>
+<div id="ovBody"></div></div>
+<div id="toast"></div><div id="dropHint">ছেড়ে দাও — upload হবে</div>
+
 <script>
 if (typeof globalThis.global === "undefined") { globalThis.global = globalThis; }
 if (typeof globalThis.process === "undefined") {
@@ -50,20 +165,80 @@ if (typeof globalThis.process === "undefined") {
     stdin: { on: function () {} }
   };
 }
-window.addEventListener("error",e=>{var l=document.getElementById("log");if(l)l.textContent+="Error: "+(e.message||e.error)+"\n";});
-window.addEventListener("unhandledrejection",e=>{var l=document.getElementById("log");if(l)l.textContent+="Error: "+((e.reason&&e.reason.message)||e.reason)+"\n";});
-document.getElementById("loginBtn").addEventListener("click",function(){
-var l=document.getElementById("log");l.textContent+="Telegram-এ connect হচ্ছে, অপেক্ষা করো...\n";});
+window.addEventListener("error",e=>{var l=document.getElementById("log");if(l&&document.getElementById("loginView").style.display!=="none")l.textContent+="Error: "+(e.message||e.error)+"\n";});
+window.addEventListener("unhandledrejection",e=>{var l=document.getElementById("log");if(l&&document.getElementById("loginView").style.display!=="none")l.textContent+="Error: "+((e.reason&&e.reason.message)||e.reason)+"\n";});
 </script>
 <script type="module">
 import { TelegramClient, Api, sessions } from "./gramjs.js?v=5";
 const StringSession = sessions.StringSession;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function normPhone(p){p=String(p||"").replace(/[\s()-]/g,"");
 if(p.startsWith("+"))return p; if(p.startsWith("880"))return "+"+p;
 if(p.startsWith("01"))return "+88"+p; if(p.startsWith("1"))return "+880"+p; return p;}
-const $=id=>document.getElementById(id);
 const log=m=>{$("log").textContent+=m+"\n";};
-let client=null,phoneCodeHash=null,dialogs=[],currentMsgs=[],offsetId=0;
+let toastT=null;
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";
+clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",3400);}
+
+/* icons (inline SVG, app-এর মতো রঙিন) */
+const I={
+folder:c=>`<svg viewBox="0 0 24 24"><path fill="${c||'#f7b731'}" d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="rgba(255,255,255,.35)" d="M3 9h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+file:(c,t)=>`<svg viewBox="0 0 24 24"><path fill="${c}" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="rgba(255,255,255,.45)" d="M14 2l5 5h-5z"/><text x="12" y="18.5" font-size="5.2" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">${t}</text></svg>`,
+home:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>',
+star:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+clock:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5.2 3.1 1-1.7-4.2-2.5z"/></svg>',
+swap:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4L3 8l4 4V9h11V7H7zm10 16l4-4-4-4v3H6v2h11z"/></svg>',
+trash:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4zm-3 6h12l-1 12H7z"/></svg>',
+grid:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>',
+list:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>',
+refresh:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L6 7l6 6V9a6 6 0 1 1-6 6H4a8 8 0 1 0 8-10z"/></svg>',
+out:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.4 1.4L18.2 11H8v2h10.2l-2.6 2.6L17 17l5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/></svg>'};
+function fileIcon(name,mime){
+  const ext=(name.split(".").pop()||"").toLowerCase();
+  if(mime?.startsWith("image/")||["jpg","jpeg","png","gif","webp","bmp","svg"].includes(ext))return I.file("#43a047","IMG");
+  if(mime?.startsWith("video/")||["mp4","mkv","mov","webm","avi"].includes(ext))return I.file("#8e24aa","VID");
+  if(mime?.startsWith("audio/")||["mp3","m4a","wav","ogg","flac"].includes(ext))return I.file("#ef6c00","MP3");
+  if(ext==="pdf")return I.file("#e53935","PDF");
+  if(["doc","docx","odt","rtf"].includes(ext))return I.file("#1e88e5","DOC");
+  if(["xls","xlsx","csv","ods"].includes(ext))return I.file("#2e7d32","XLS");
+  if(["ppt","pptx"].includes(ext))return I.file("#d84315","PPT");
+  if(["zip","rar","7z","tar","gz"].includes(ext))return I.file("#546e7a","ZIP");
+  if(["apk"].includes(ext))return I.file("#00897b","APK");
+  if(["txt","md","json","log"].includes(ext))return I.file("#78909c","TXT");
+  return I.file("#90a4ae",ext.slice(0,4).toUpperCase()||"FILE");
+}
+const FOLDER_COLORS=["#1e88e5","#8e24aa","#d81b60","#e53935","#ef6c00","#43a047","#00897b","#546e7a"];
+const folderColor=n=>FOLDER_COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%FOLDER_COLORS.length];
+
+/* ---------- state ---------- */
+let client=null,phoneCodeHash=null,dialogs=[],msgs=[],offsetId=0,hasMore=false;
+let folders=[],folderMsg=null,view="files",curFolderId=null,curPath="",gridMode=localStorage.getItem("td_view")!=="list";
+let transfers=[];
+const SYSTEM_FILES=new Set(["teledrive.folders.json","teledrive.index.json.gz"]);
+
+function parseManifest(msg){
+  const cap=msg.message||"";
+  if(cap.startsWith("td1:")){try{return JSON.parse(cap.slice(4));}catch(e){}}
+  return null;
+}
+function fileInfo(msg){
+  const man=parseManifest(msg);
+  const rawName=msg.file?.name||"";
+  const name=man?.n||rawName||(msg.message&&!msg.message.startsWith("td")?msg.message.slice(0,80):"file-"+msg.id);
+  return{msg,man,name,size:Number(man?.s||msg.file?.size||0),
+    mime:man?.m||msg.file?.mimeType||"",date:msg.date?msg.date*1000:0,
+    path:man?.p||"",folderId:man?.fid||null,fav:!!man?.fv,trashed:!!man?.tr,
+    encrypted:(msg.message||"").startsWith("tde1:")||(msg.message||"").startsWith("tdk1:"),
+    system:SYSTEM_FILES.has(rawName)||SYSTEM_FILES.has(name)};
+}
+function fmtSize(n){if(!n)return"";n=Number(n);
+if(n>=1073741824)return(n/1073741824).toFixed(2)+" GB";
+if(n>=1048576)return(n/1048576).toFixed(1)+" MB";
+if(n>=1024)return Math.round(n/1024)+" KB";return n+" B";}
+const fmtDate=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+
+/* ---------- login (আগের working flow-ই) ---------- */
 $("apiId").value=localStorage.getItem("td_api_id")||"";
 $("apiHash").value=localStorage.getItem("td_api_hash")||"";
 $("phone").value=localStorage.getItem("td_phone")||"";
@@ -72,9 +247,9 @@ async function connect(){const{apiId,apiHash}=creds();if(!apiId||!apiHash)throw 
 localStorage.setItem("td_api_id",apiId);localStorage.setItem("td_api_hash",apiHash);
 localStorage.setItem("td_phone",normPhone($("phone").value));
 const session=new StringSession(localStorage.getItem("td_session")||"");
-client=new TelegramClient(session,apiId,apiHash,{connectionRetries:3,useWSS:true,deviceModel:"Talhah Drive Web",systemVersion:"1.0",appVersion:"1.0",langCode:"en",systemLangCode:"en"});
+client=new TelegramClient(session,apiId,apiHash,{connectionRetries:3,useWSS:true,deviceModel:"Talhah Drive Web",systemVersion:"1.0",appVersion:"2.0",langCode:"en",systemLangCode:"en"});
 await Promise.race([client.connect(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("Connect হতে দেরি হচ্ছে — internet/VPN check করে আবার চেষ্টা করো")),45000))]);}
-$("loginBtn").onclick=async()=>{try{$("loginBtn").disabled=true;await connect();
+$("loginBtn").onclick=async()=>{try{$("loginBtn").disabled=true;log("Telegram-এ connect হচ্ছে, অপেক্ষা করো...");await connect();
 if(await client.isUserAuthorized()){log("আগের session দিয়ে login হয়ে গেছে।");return afterLogin();}
 const res=await client.sendCode(creds(),normPhone($("phone").value));phoneCodeHash=res.phoneCodeHash;
 $("codeBox").style.display="block";log("Code পাঠানো হয়েছে, Telegram দেখো।");}
@@ -86,53 +261,303 @@ await client.signInWithPassword(creds(),{password:async()=>$("password").value,o
 else throw e;}
 localStorage.setItem("td_session",client.session.save());log("Login সফল।");afterLogin();}
 catch(e){log("Error: "+e.message);}};
-$("logoutBtn").onclick=async()=>{try{await client.invoke(new Api.auth.LogOut());}catch(e){}
+$("logoutBtn").onclick=async()=>{if(!confirm("Logout করবে? Session মুছে যাবে।"))return;
+try{await client.invoke(new Api.auth.LogOut());}catch(e){}
 localStorage.removeItem("td_session");location.reload();};
-async function afterLogin(){localStorage.setItem("td_session",client.session.save());
-$("loginBox").style.display="none";$("logoutBtn").style.display="inline-block";
-dialogs=await client.getDialogs({limit:200});const sel=$("channelSel");sel.innerHTML="";
-dialogs.filter(d=>d.isChannel).forEach(d=>{const o=document.createElement("option");
-o.value=dialogs.indexOf(d);o.textContent=d.title||d.name||"Channel";sel.appendChild(o);});
-$("driveCard").style.display="block";
-log("Channel পাওয়া গেছে: "+sel.options.length+"টা। Drive channel-টা বেছে ফাইল দেখাও।");}
-function fmtSize(n){if(!n)return"";n=Number(n);
-if(n>1073741824)return(n/1073741824).toFixed(2)+" GB";
-if(n>1048576)return(n/1048576).toFixed(1)+" MB";return Math.max(1,Math.round(n/1024))+" KB";}
-function render(){const q=$("search").value.trim().toLowerCase();const box=$("files");box.innerHTML="";let count=0;
-for(const msg of currentMsgs){if(!msg.media)continue;
-const name=msg.file?.name||(msg.message||"file-"+msg.id).slice(0,80);
-if(q&&!name.toLowerCase().includes(q))continue;
-const row=document.createElement("div");row.className="row";
-const span=document.createElement("span");span.textContent=name;
-const meta=document.createElement("div");meta.className="meta";
-meta.textContent=fmtSize(msg.file?.size)+(msg.date?" • "+new Date(msg.date*1000).toLocaleDateString():"");
-span.appendChild(meta);row.appendChild(span);
-const btn=document.createElement("button");btn.textContent="Download";
-btn.onclick=async()=>{btn.disabled=true;btn.textContent="নামছে...";
-try{const buf=await client.downloadMedia(msg,{progressCallback:(done,total)=>{
-if(total)btn.textContent=Math.round(Number(done)/Number(total)*100)+"%";}});
-const url=URL.createObjectURL(new Blob([buf]));const a=document.createElement("a");
-a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);}
-catch(e){alert("Error: "+e.message);}btn.disabled=false;btn.textContent="Download";};
-row.appendChild(btn);box.appendChild(row);count++;}
-$("count").textContent=count+"টা ফাইল";if(!count)box.textContent="ফাইল পাওয়া যায়নি।";}
-async function loadFiles(more){const dialog=dialogs[parseInt($("channelSel").value,10)];if(!dialog)return;
-$("loadBtn").disabled=true;
-try{const msgs=await client.getMessages(dialog.entity,{limit:200,offsetId:more?offsetId:0});
-if(!more)currentMsgs=[];currentMsgs=currentMsgs.concat(msgs);
-if(msgs.length)offsetId=msgs[msgs.length-1].id;
-$("moreBtn").style.display=msgs.length>=200?"inline-block":"none";render();}
-catch(e){log("Error: "+e.message);}$("loadBtn").disabled=false;}
-$("loadBtn").onclick=()=>loadFiles(false);
-$("moreBtn").onclick=()=>loadFiles(true);
+
+/* ---------- nav ---------- */
+const NAV=[["files","আমার ফাইল",I.home],["recent","সাম্প্রতিক",I.clock],
+["fav","প্রিয়",I.star],["transfers","Transfers",I.swap],["trash","Trash",I.trash]];
+function buildNav(){
+  const html=NAV.map(([v,label,ic])=>`<button data-v="${v}" class="${view===v?'on':''}">${ic}<span>${label}</span></button>`).join("");
+  $("side").innerHTML=html;$("bottomNav").innerHTML=html;
+  document.querySelectorAll("#side button,#bottomNav button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+}
+function setView(v){view=v;buildNav();
+  $("transfers").style.display=v==="transfers"?"block":"none";
+  $("filesPane").style.display=v==="transfers"?"none":"block";
+  $("fab").style.display=v==="files"?"flex":"none";
+  render();}
+$("viewBtn").innerHTML=gridMode?I.list:I.grid;
+$("viewBtn").onclick=()=>{gridMode=!gridMode;localStorage.setItem("td_view",gridMode?"grid":"list");
+$("viewBtn").innerHTML=gridMode?I.list:I.grid;render();};
+$("refreshBtn").innerHTML=I.refresh;
+$("logoutBtn").innerHTML=I.out;
+$("refreshBtn").onclick=()=>loadFiles(false);
 $("search").oninput=render;
-$("uploadBtn").onclick=async()=>{const dialog=dialogs[parseInt($("channelSel").value,10)];
-const files=$("uploadFile").files;
-if(!dialog||!files.length){alert("আগে channel বেছে ফাইল নাও");return;}
-$("uploadBtn").disabled=true;
-for(const f of files){try{log("Upload হচ্ছে: "+f.name);
-await client.sendFile(dialog.entity,{file:f,caption:f.name,forceDocument:true,
-progressCallback:p=>{$("uploadBtn").textContent=Math.round(p*100)+"%";}});
-log("হয়ে গেছে: "+f.name);}catch(e){log("Error ("+f.name+"): "+e.message);}}
-$("uploadBtn").disabled=false;$("uploadBtn").textContent="Upload করো";loadFiles(false);};
+
+/* ---------- data ---------- */
+function curDialog(){return dialogs[parseInt($("channelSel").value,10)];}
+async function afterLogin(){
+  localStorage.setItem("td_session",client.session.save());
+  $("loginView").style.display="none";$("appView").style.display="block";
+  dialogs=await client.getDialogs({limit:200});
+  const sel=$("channelSel");sel.innerHTML="";
+  const chans=dialogs.filter(d=>d.isChannel);
+  chans.forEach(d=>{const o=document.createElement("option");
+    o.value=dialogs.indexOf(d);o.textContent=d.title||d.name||"Channel";sel.appendChild(o);});
+  const saved=localStorage.getItem("td_channel");
+  const idx=chans.findIndex(d=>String(d.id)===saved);
+  if(idx>=0)sel.value=dialogs.indexOf(chans[idx]);
+  sel.onchange=()=>{localStorage.setItem("td_channel",String(curDialog()?.id||""));
+    curFolderId=null;curPath="";loadFiles(false);};
+  buildNav();loadFiles(false);
+}
+async function loadFiles(more){
+  const dialog=curDialog();if(!dialog)return;
+  if(!more){$("count").textContent="ফাইল আসছে...";}
+  try{
+    const got=await client.getMessages(dialog.entity,{limit:200,offsetId:more?offsetId:0});
+    if(!more)msgs=[];
+    msgs=msgs.concat(got);
+    if(got.length)offsetId=got[got.length-1].id;
+    hasMore=got.length>=200;
+    await loadFolders();
+    render();
+  }catch(e){toast("Error: "+e.message);}
+}
+async function loadFolders(){
+  folders=[];folderMsg=null;
+  const infos=msgs.map(fileInfo);
+  const fm=infos.filter(f=>(f.msg.file?.name||f.name)==="teledrive.folders.json")
+    .sort((a,b)=>b.date-a.date)[0];
+  if(!fm)return;
+  folderMsg=fm.msg;
+  try{
+    const buf=await client.downloadMedia(fm.msg,{});
+    const text=new TextDecoder().decode(buf);
+    const data=JSON.parse(text);
+    folders=(data.f||[]).filter(f=>!f.tr);
+  }catch(e){/* folder না পেলে path দিয়েই চলবে */}
+}
+function childFolders(){
+  if(view!=="files"||$("search").value.trim())return[];
+  let list=folders.filter(f=>(f.p||null)===(curFolderId||null));
+  // folders.json না থাকলে manifest path থেকে folder বানাও
+  if(!folders.length){
+    const names=new Set();
+    for(const f of msgs.map(fileInfo)){
+      if(f.system||!f.path)continue;
+      const parts=f.path.split("/");
+      const curParts=curPath?curPath.split("/"):[];
+      if(parts.length>curParts.length&&curParts.every((p,i)=>parts[i]===p))
+        names.add(parts[curParts.length]);
+    }
+    list=[...names].map(n=>({id:null,n,p:null,byPath:true}));
+  }
+  return list.sort((a,b)=>a.n.localeCompare(b.n));
+}
+function visibleFiles(){
+  const q=$("search").value.trim().toLowerCase();
+  let list=msgs.map(fileInfo).filter(f=>f.msg.media&&!f.system);
+  if(view==="trash")list=list.filter(f=>f.trashed);
+  else list=list.filter(f=>!f.trashed);
+  if(view==="fav")list=list.filter(f=>f.fav);
+  if(view==="files"&&!q){
+    list=list.filter(f=>{
+      if(curFolderId)return f.folderId===curFolderId;
+      if(curPath)return f.path===curPath;
+      return !f.folderId&&!f.path;
+    });
+  }
+  if(q)list=list.filter(f=>f.name.toLowerCase().includes(q));
+  list.sort((a,b)=>view==="recent"?b.date-a.date:a.name.localeCompare(b.name));
+  return list;
+}
+function crumbsHtml(){
+  if(view!=="files")return`<button data-crumb="root">${{recent:"সাম্প্রতিক",fav:"প্রিয়",trash:"Trash"}[view]||""}</button>`;
+  let html=`<button data-crumb="root">আমার ফাইল</button>`;
+  if(curFolderId){
+    const chain=[];let f=folders.find(x=>x.id===curFolderId);
+    while(f){chain.unshift(f);f=folders.find(x=>x.id===f.p);}
+    chain.forEach(f=>{html+=`<span class="sep">›</span><button data-crumb="${esc(f.id)}">${esc(f.n)}</button>`;});
+  }else if(curPath){
+    const parts=curPath.split("/");
+    parts.forEach((p,i)=>{html+=`<span class="sep">›</span><button data-crumb-path="${esc(parts.slice(0,i+1).join("/"))}">${esc(p)}</button>`;});
+  }
+  return html;
+}
+function render(){
+  if(view==="transfers"){renderTransfers();return;}
+  $("crumbs").innerHTML=crumbsHtml();
+  document.querySelectorAll("#crumbs button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.crumb==="root"){curFolderId=null;curPath="";}
+    else if(b.dataset.crumb){curFolderId=b.dataset.crumb;curPath="";}
+    else if(b.dataset.crumbPath){curPath=b.dataset.crumbPath;curFolderId=null;}
+    render();});
+  const fl=childFolders(),files=visibleFiles();
+  const grid=$("grid");grid.className=gridMode?"":"list";grid.innerHTML="";
+  $("count").textContent=(fl.length?fl.length+"টা folder • ":"")+files.length+"টা ফাইল"+
+    (hasMore?" (আরো আছে, নিচে দেখাও)":"");
+  if(!fl.length&&!files.length){
+    grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">📂</div>${
+      $("search").value.trim()?"খুঁজে পাওয়া যায়নি।":"এখানে এখনো কিছু নেই।<br>Upload বাটনে ফাইল রাখো।"}</div>`;
+  }
+  for(const f of fl){
+    const el=document.createElement("div");el.className="item";
+    el.innerHTML=`<div class="thumb">${I.folder(folderColor(f.n))}</div>
+      <div class="name">${esc(f.n)}</div><div class="meta">Folder</div>`;
+    el.onclick=()=>{if(f.byPath){curPath=curPath?curPath+"/"+f.n:f.n;curFolderId=null;}
+      else{curFolderId=f.id;curPath="";}render();};
+    grid.appendChild(el);
+  }
+  for(const f of files){
+    const el=document.createElement("div");el.className="item";
+    el.innerHTML=`${f.fav?'<span class="fav">★</span>':""}
+      <button class="menuBtn" title="আরো">⋮</button>
+      <div class="thumb">${fileIcon(f.name,f.mime)}</div>
+      <div class="name">${esc(f.name)}${f.encrypted?" 🔒":""}</div>
+      <div class="meta">${fmtSize(f.size)}${f.date?" • "+fmtDate(f.date):""}</div>`;
+    el.onclick=()=>preview(f);
+    el.querySelector(".menuBtn").onclick=e=>{e.stopPropagation();openMenu(f,e.currentTarget);};
+    grid.appendChild(el);
+    if(f.mime.startsWith("image/")&&f.size<8*1048576)loadThumb(f,el.querySelector(".thumb"));
+  }
+  $("moreBtn").style.display=hasMore?"block":"none";
+}
+$("moreBtn").onclick=()=>loadFiles(true);
+const thumbCache=new Map();
+async function loadThumb(f,box){
+  try{
+    if(!thumbCache.has(f.msg.id)){
+      const buf=await client.downloadMedia(f.msg,{thumb:0});
+      if(!buf)return;
+      thumbCache.set(f.msg.id,URL.createObjectURL(new Blob([buf],{type:f.mime||"image/jpeg"})));
+    }
+    box.innerHTML=`<img src="${thumbCache.get(f.msg.id)}" alt="">`;
+  }catch(e){}
+}
+
+/* ---------- transfers ---------- */
+function addTransfer(name,kind){
+  const t={name,kind,pct:0,state:"চলছে"};transfers.unshift(t);renderTransfers();return t;
+}
+function renderTransfers(){
+  const box=$("trList");if(!box)return;
+  if(!transfers.length){box.innerHTML='<div class="empty"><div class="big">⇅</div>এখন কোনো upload/download চলছে না।</div>';return;}
+  box.innerHTML=transfers.map(t=>`<div class="tr"><div class="tName">${esc(t.name)}</div>
+    <div class="tMeta">${t.kind} • ${t.state}${t.pct!=null?" • "+t.pct+"%":""}</div>
+    <div class="barWrap"><div class="barFill ${t.state==="হয়ে গেছে"?"done":""}" style="width:${t.pct||0}%"></div></div></div>`).join("");
+}
+
+/* ---------- download / preview / share ---------- */
+async function downloadBlob(f){
+  const t=addTransfer(f.name,"Download");
+  try{
+    const buf=await client.downloadMedia(f.msg,{progressCallback:(done,total)=>{
+      if(total){t.pct=Math.round(Number(done)/Number(total)*100);renderTransfers();}}});
+    t.pct=100;t.state="হয়ে গেছে";renderTransfers();
+    return new Blob([buf],{type:f.mime||"application/octet-stream"});
+  }catch(e){t.state="ব্যর্থ: "+e.message;renderTransfers();throw e;}
+}
+async function saveFile(f){
+  try{
+    const blob=await downloadBlob(f);
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");
+    a.href=url;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+    toast("Download হয়ে গেছে: "+f.name);
+  }catch(e){toast("Error: "+e.message);}
+}
+let ovFile=null,ovUrl=null;
+async function preview(f){
+  ovFile=f;$("ovName").textContent=f.name;
+  $("overlay").style.display="flex";
+  const body=$("ovBody");body.innerHTML='<div id="ovMsg">আসছে... Transfers-এ % দেখো</div>';
+  const kind=f.mime.startsWith("image/")?"img":f.mime.startsWith("video/")?"video":
+    f.mime.startsWith("audio/")?"audio":(f.mime==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"))?"pdf":null;
+  if(!kind){body.innerHTML=`<div id="ovMsg">এই ফাইলের preview browser-এ হবে না।<br>Download করে খোলো।</div>`;return;}
+  if(f.size>300*1048576){body.innerHTML='<div id="ovMsg">ফাইলটা বড়, preview-এর বদলে Download করো।</div>';return;}
+  try{
+    const blob=await downloadBlob(f);
+    if(ovFile!==f)return;
+    if(ovUrl)URL.revokeObjectURL(ovUrl);
+    ovUrl=URL.createObjectURL(blob);
+    body.innerHTML=kind==="img"?`<img src="${ovUrl}">`:
+      kind==="video"?`<video src="${ovUrl}" controls autoplay playsinline></video>`:
+      kind==="audio"?`<audio src="${ovUrl}" controls autoplay></audio>`:
+      `<iframe src="${ovUrl}"></iframe>`;
+  }catch(e){body.innerHTML=`<div id="ovMsg">Error: ${esc(e.message)}</div>`;}
+}
+$("ovClose").onclick=()=>{$("overlay").style.display="none";$("ovBody").innerHTML="";ovFile=null;};
+$("ovDownload").onclick=()=>{if(ovFile)saveFile(ovFile);};
+
+/* ---------- file menu: rename / fav / share / delete ---------- */
+function hideMenu(){$("menu").style.display="none";}
+document.addEventListener("click",e=>{if(!$("menu").contains(e.target))hideMenu();});
+async function editManifest(f,changes){
+  if(!f.man)throw new Error("এই ফাইলে app-এর তথ্য নেই, বদলানো যাবে না");
+  const man={...f.man,...changes};
+  await client.editMessage(curDialog().entity,{message:f.msg.id,text:"td1:"+JSON.stringify(man)});
+  f.msg.message="td1:"+JSON.stringify(man);
+}
+function openMenu(f,anchor){
+  const m=$("menu");
+  m.innerHTML=`
+   <button data-a="open">👁 খোলো / Preview</button>
+   <button data-a="dl">⬇ Download</button>
+   <button data-a="share">↗ Share</button>
+   <button data-a="fav">${f.fav?"★ প্রিয় থেকে সরাও":"☆ প্রিয় করো"}</button>
+   <button data-a="rename">✏ নাম বদলাও</button>
+   <button data-a="del" class="danger">🗑 মুছে ফেলো</button>`;
+  m.style.display="block";
+  const r=anchor.getBoundingClientRect();
+  m.style.top=Math.min(innerHeight-m.offsetHeight-10,r.bottom+4)+"px";
+  m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px";
+  m.querySelectorAll("button").forEach(b=>b.onclick=async()=>{
+    hideMenu();const a=b.dataset.a;
+    try{
+      if(a==="open")preview(f);
+      else if(a==="dl")saveFile(f);
+      else if(a==="share"){
+        const blob=await downloadBlob(f);
+        const file=new File([blob],f.name,{type:f.mime});
+        if(navigator.canShare&&navigator.canShare({files:[file]}))
+          await navigator.share({files:[file],title:f.name});
+        else{await saveFile(f);toast("Share এই browser-এ নেই, download করে পাঠাও");}
+      }
+      else if(a==="fav"){await editManifest(f,{fv:!f.fav});toast(f.fav?"প্রিয় থেকে সরানো হয়েছে":"প্রিয় করা হয়েছে");render();}
+      else if(a==="rename"){
+        const n=prompt("নতুন নাম:",f.name);if(!n||n===f.name)return;
+        await editManifest(f,{n});toast("নাম বদলে গেছে");render();
+      }
+      else if(a==="del"){
+        if(!confirm(`"${f.name}" মুছে ফেলবে? Telegram channel থেকেও যাবে।`))return;
+        await client.deleteMessages(curDialog().entity,[f.msg.id],{revoke:true});
+        msgs=msgs.filter(x=>x.id!==f.msg.id);toast("মুছে গেছে");render();
+      }
+    }catch(e){toast("Error: "+e.message);}
+  });
+}
+
+/* ---------- upload (current folder-এ, app manifestসহ) ---------- */
+$("fab").onclick=()=>$("uploadFile").click();
+$("uploadFile").onchange=e=>{uploadFiles([...e.target.files]);e.target.value="";};
+addEventListener("dragover",e=>{e.preventDefault();if(view==="files")$("dropHint").style.display="flex";});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)$("dropHint").style.display="none";});
+addEventListener("drop",e=>{e.preventDefault();$("dropHint").style.display="none";
+  if(view==="files"&&e.dataTransfer.files.length)uploadFiles([...e.dataTransfer.files]);});
+function folderPathOf(id){
+  const parts=[];let f=folders.find(x=>x.id===id);
+  while(f){parts.unshift(f.n);f=folders.find(x=>x.id===f.p);}
+  return parts.join("/");
+}
+async function uploadFiles(files){
+  const dialog=curDialog();if(!dialog||!files.length)return;
+  const path=curFolderId?folderPathOf(curFolderId):curPath;
+  for(const file of files){
+    const t=addTransfer(file.name,"Upload");
+    try{
+      const now=Date.now();
+      const man={v:1,id:(crypto.randomUUID?crypto.randomUUID():"web-"+now+"-"+Math.random().toString(36).slice(2)),
+        n:file.name,p:path,m:file.type||"application/octet-stream",s:file.size,ct:now,mt:now};
+      if(curFolderId)man.fid=curFolderId;
+      await client.sendFile(dialog.entity,{file,caption:"td1:"+JSON.stringify(man),
+        forceDocument:true,progressCallback:p=>{t.pct=Math.round(p*100);renderTransfers();}});
+      t.pct=100;t.state="হয়ে গেছে";renderTransfers();
+      toast("Upload হয়ে গেছে: "+file.name);
+    }catch(e){t.state="ব্যর্থ: "+e.message;renderTransfers();toast("Error ("+file.name+"): "+e.message);}
+  }
+  loadFiles(false);
+}
+buildNav();
 </script></body></html>
